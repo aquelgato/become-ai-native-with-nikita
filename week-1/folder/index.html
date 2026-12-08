@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<!-- created_by: claude-code · generated_model: claude-opus-5-5 · generated_at: 2026-12-08 · owner: nikita -->
+<title>Образец рабочей папки · AI Native 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Рабочая папка для ИИ за 15 минут: шесть шагов, правила, карточка задачи и журнал.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f8f8f1'/%3E%3Ccircle cx='11' cy='16' r='6.5' fill='none' stroke='%23984537' stroke-width='2.2'/%3E%3Ccircle cx='19' cy='16' r='9.5' fill='none' stroke='%233e696f' stroke-width='2.2'/%3E%3Cpath d='M12 9.58A6.5 6.5 0 0 1 12 22.42A9.5 9.5 0 0 1 12 9.58Z' fill='%23984537'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#212923;--mute:#52625b;--red:#984537;--line:#c2cdc1;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+html{font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#f8f8f1}
+body{margin:0;background:radial-gradient(ellipse at 88% 6%,#c5e7e5,transparent 48%),radial-gradient(ellipse at 10% 100%,#eccdbd,transparent 45%),#f8f8f1;min-height:100vh}
+main{max-width:980px;margin:0 auto;padding:clamp(20px,5vw,56px) clamp(18px,5vw,48px) 64px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:550 .78rem/1.4 var(--mono);color:var(--mute);margin-bottom:34px}
+.top .logo{width:22px;height:22px;vertical-align:-6px;margin-right:9px}
+.top a{color:var(--red)}
+h1{font-size:clamp(34px,6vw,60px);font-weight:550;line-height:1.04;letter-spacing:-.06em;margin:0 0 14px}
+h1 em{font-family:Georgia,serif;font-weight:400;color:var(--red)}
+.lead{font-size:clamp(1rem,1.5vw,1.14rem);max-width:60ch;margin:0 0 12px}
+h2{font:550 .74rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--mute);margin:44px 0 14px}
+h2:before{content:"";display:inline-block;width:5px;height:5px;background:var(--red);border-radius:50%;margin:0 8px 2px 0}
+.tree{display:grid;gap:6px}
+.row{display:grid;grid-template-columns:42px 150px minmax(0,1fr);gap:12px;align-items:baseline;padding:12px 14px;background:#f4f4e9;border:1px solid #c9d3c6;border-left:4px solid var(--c);border-radius:6px}
+.row .n{font:550 .72rem var(--mono);color:#6b7d74}
+.row code{font:600 .9rem var(--mono);color:#3e696f}
+.row strong{display:block;font-size:1rem}
+.row span{display:block;font-size:.92rem;color:#37483e}
+.row .tag{display:inline-block;color:#212923;margin-left:6px;padding:1px 8px;border-radius:10px;background:rgba(255,221,87,.6);font:550 .66rem/1.5 var(--mono);vertical-align:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:#fbfaf3;border:1px solid #c9d3c6;border-radius:8px;padding:16px 18px}
+.card h3{margin:0 0 4px;font-size:1.02rem}
+.card p{margin:0 0 10px;font-size:.92rem;color:#37483e}
+pre{margin:0;padding:12px 14px;background:#203a33;color:#eef4ee;border-radius:6px;font:500 .8rem/1.55 var(--mono);white-space:pre-wrap;word-break:break-word}
+pre .c{color:#9fc2b4}
+ol.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:8px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:baseline;padding:12px 14px;background:#f4f4e9;border:1px solid #c9d3c6;border-radius:6px}
+ol.steps li:before{content:counter(s);font:500 1.3rem/1 Georgia,serif;color:#3e696f}
+mark{color:inherit;padding:.1em .2em;margin:0 -.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24' preserveAspectRatio='none'%3E%3Cpath d='M3 7.5C40 4.8 92 6.2 150 4.9S252 3.6 297 6.4l-1.6 12.3C250 20.6 200 18.4 150 19.6S52 21.6 5.2 18.2C2.6 14 1.8 10.6 3 7.5Z' fill='%23ffd54a' fill-opacity='.44'/%3E%3C/svg%3E") 0 55%/100% 100% no-repeat}
+.note{margin-top:14px;font:550 .78rem/1.5 var(--mono);color:#41534a;border-top:1px solid #9faea2;padding-top:10px}
+@media(max-width:700px){
+ .top{font-size:.7rem}.top span{white-space:nowrap}
+ .row{grid-template-columns:30px minmax(0,1fr);gap:2px 10px;padding:11px 12px}
+ .row code{grid-column:2;font-size:.82rem}.row .n{grid-row:1/3}.row div{grid-column:2}
+ .row strong{font-size:14.5px}.row span{font-size:13.5px}
+ .grid2{grid-template-columns:1fr}
+ pre{font-size:.74rem}
+ ol.steps li{grid-template-columns:26px 1fr;font-size:.95rem}
+}
+@media(prefers-reduced-motion:no-preference){
+ .row{animation:in .5s ease both;animation-delay:calc(var(--i)*.07s)}
+ @keyframes in{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+}
+</style></head><body><main>
+<div class="top"><span><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="16" r="6.5" fill="none" stroke="#984537" stroke-width="2.2"/><circle cx="19" cy="16" r="9.5" fill="none" stroke="#3e696f" stroke-width="2.2"/><path d="M12 9.58A6.5 6.5 0 0 1 12 22.42A9.5 9.5 0 0 1 12 9.58Z" fill="#984537"/></svg>Я / Мы про развитие</span><a href="../">← К презентации недели 1</a></div>
+
+<h1>Образец <em>рабочей папки</em></h1>
+<p class="lead">Одна папка у тебя на компьютере. Модель может быть любой, а данные и правила принадлежат тебе: ты их не потеряешь, даже если заблокируют аккаунт.</p>
+<p class="lead"><mark>Начни с одной задачи, например разбора встреч. Папка вырастет сама, по мере того как появятся новые задачи.</mark></p>
+
+<h2>Шесть шагов, шесть мест</h2>
+<div class="tree">
+ <div class="row" style="--i:0;--c:#97b9ba"><span class="n">01</span><code>vault/</code><div><strong>Контент</strong><span>Всё новое, что ты записываешь или получаешь: заметки, звонки, переписка. Сюда же агент смотрит через MCP в Slack и YouTrack.</span></div></div>
+ <div class="row" style="--i:1;--c:#83aaad"><span class="n">02</span><code>raw/</code><div><strong>Сырьё</strong><span>Копии выгрузок и расшифровок, которые нужны задаче. Не правим: по ним можно перепроверить вывод, даже если в источнике всё поменялось.</span></div></div>
+ <div class="row" style="--i:2;--c:#679498"><span class="n">03</span><code>notes/</code><div><strong>Выдержки <span class="tag">это контекст</span></strong><span>Карточки людей, процессов и решений. В каждой ссылка на исходник из raw/.</span></div></div>
+ <div class="row" style="--i:3;--c:#517d82"><span class="n">04</span><code>AGENTS.md</code><div><strong>Правила</strong><span>Первый файл, который читает агент: с чего начать, где что лежит и чего не делать.</span></div></div>
+ <div class="row" style="--i:4;--c:#3e696f"><span class="n">05</span><code>tasks/</code><div><strong>Задачи</strong><span>Одна карточка на повторяющуюся задачу: вход, шаги и критерий проверки.</span></div></div>
+ <div class="row" style="--i:5;--c:#984537"><span class="n">06</span><code>runs/</code><div><strong>Прогоны</strong><span>Результаты с датой в названии и журнал log.md: одна строка на каждый запуск.</span></div></div>
+</div>
+
+<h2>Три файла, которые стоит создать первыми</h2>
+<div class="grid2">
+ <div class="card"><h3>AGENTS.md</h3><p>Правила папки. Агент читает их перед любой задачей.</p>
+<pre><span class="c"># Правила папки</span>
+Отвечай по-русски.
+Где что лежит:
+  raw/   исходники, не правь их
+  notes/ выдержки со ссылкой на исходник
+  tasks/ карточки задач
+  runs/  результаты и журнал log.md
+Перед работой прочитай карточку задачи.
+Не делай вывод без ссылки на исходник.
+Не уверен? Спроси.
+После запуска сохрани итог в runs/
+и добавь строку в runs/log.md.</pre></div>
+ <div class="card"><h3>tasks/meeting.md</h3><p>Карточка задачи. Пишется один раз, работает на каждой встрече.</p>
+<pre><span class="c"># Разбор встречи</span>
+Вход: расшифровка из raw/
+Шаги:
+  1. Что решили: кто отвечает, срок,
+     реплика, которая это подтверждает
+  2. Что осталось открытым
+  3. Следующий шаг
+Правило: «возможно, не успеем»
+  это риск, а не решение
+Критерий: у каждого решения есть
+  ответственный, срок и реплика
+Итог: runs/ГГГГ-ММ-ДД-встреча.md</pre></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>runs/log.md</h3><p>Журнал запусков. По нему видно, что агент делал и где ошибался.</p>
+<pre>2026-12-08 | разбор встречи | runs/2026-12-08-sync.md | принято
+2026-12-09 | разбор встречи | runs/2026-12-09-sync.md | срок не найден, добавил правило в AGENTS.md</pre></div>
+
+<h2>Как начать за 15 минут</h2>
+<ol class="steps">
+ <li><span>Создай папку и файл AGENTS.md из примера выше.</span></li>
+ <li><span>Положи одну расшифровку встречи в raw/.</span></li>
+ <li><span>Попроси агента: «Прочитай AGENTS.md и tasks/meeting.md, разбери встречу из raw/».</span></li>
+ <li><span>Проверь итог по критерию. <mark>Нашёл ошибку? Поправь правило, а не только итог.</mark></span></li>
+</ol>
+<p class="note">Агент может работать в любой программе, которая умеет читать папку: Claude Code, Codex, Cursor.</p>
+</main></body></html>
