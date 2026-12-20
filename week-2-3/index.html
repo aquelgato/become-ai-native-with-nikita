@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="ru" data-gh-repo="aquelgato/become-ai-native-with-nikita" data-gh-path="week-2-3/index.html"><head><meta charset="utf-8"><title>AI Native 2026 · Недели 2–3</title><meta name="description" content="AI Native 2026 · Недели 2–3. От контекста к скиллам, проверкам и первой автоматизации."><meta property="og:title" content="AI Native 2026 · Недели 2–3"><meta property="og:description" content="От контекста к скиллам, проверкам и первой автоматизации."><meta property="og:type" content="website"><meta property="og:url" content="https://aquelgato.github.io/become-ai-native-with-nikita/week-2-3/"><meta property="og:image" content="https://aquelgato.github.io/become-ai-native-with-nikita/week-2-3/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Я / Мы про развитие. AI Native 2026, недели 2–3: от контекста к скиллам, проверкам и первой автоматизации"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://aquelgato.github.io/become-ai-native-with-nikita/week-2-3/og.png"><meta name="theme-color" content="#f2f5f7"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f8f8f1'/%3E%3Ccircle cx='11' cy='16' r='6.5' fill='none' stroke='%23984537' stroke-width='2.2'/%3E%3Ccircle cx='19' cy='16' r='9.5' fill='none' stroke='%233e696f' stroke-width='2.2'/%3E%3Cpath d='M12 9.58A6.5 6.5 0 0 1 12 22.42A9.5 9.5 0 0 1 12 9.58Z' fill='%23984537'/%3E%3C/svg%3E"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style id="deck-style">*{box-sizing:border-box}html{font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}body{margin:0;color:#212923}button,textarea{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #aa483b;outline-offset:3px}
+#deck{--ink:#212923;--mute:#52625b;--red:#984537;--line:#c2cdc1;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--ink);background:#f2f5f7;border-radius:14px;max-width:1220px;margin:auto;overflow:hidden}
+header,footer,.scene,#chapters,#tools,#transferbox{padding-inline:clamp(16px,4vw,55px)}header,footer,.actions,#chapters,#tools{display:flex;align-items:center;gap:12px}header,footer{justify-content:space-between}header{padding-block:16px;border-bottom:1px solid var(--line)}.brand{font-size:.87rem;font-weight:650}.brand b{font:800 21px/.7 var(--mono);letter-spacing:-.24em;color:var(--red);margin-right:9px}.issue,.kicker,.figtitle,figcaption,#counter,#chapters button,.feedback,.stamp,.stepnum{font:550 .77rem/1.4 var(--mono)}.issue,.kicker,.figtitle,#counter{color:var(--mute)}
+button{border:1px solid var(--line);border-radius:24px;padding:7px 13px;background:transparent;font-size:.81rem}button:disabled{opacity:.35;cursor:default}#edit[aria-pressed=true]{background:#e2eee6}#chapters{gap:clamp(8px,2.4vw,30px);min-height:44px;flex-wrap:wrap;padding-block:5px}#chapters button{border:0;border-bottom:2px solid transparent;border-radius:0;padding:5px 0;color:var(--mute)}#chapters [aria-current=true]{border-color:var(--red);color:var(--red)}
+.scene{display:grid;grid-template-columns:1fr 1.04fr;align-items:center;gap:clamp(20px,4.2vw,64px);padding-block:clamp(28px,5vw,65px);min-height:470px;border-block:1px solid #cdd7cb;background:radial-gradient(ellipse at 86% 16%,#c5e5e7,transparent 58%),radial-gradient(ellipse at 75% 100%,#bfd7ea,transparent 52%),linear-gradient(110deg,#f2f5f7 12%,#d8e7f2 78%)}.scene[data-group="1"]{background:radial-gradient(ellipse at 88% 20%,#c5dbd7,transparent 56%),radial-gradient(ellipse at 64% 100%,#c0d8ea,transparent 50%),#eef3f5}.scene[data-group="2"]{background:radial-gradient(ellipse at 85% 22%,#c1d8ea,transparent 55%),linear-gradient(130deg,#f0f5f7,#d5e5e1)}.scene:focus{outline:none}.copy,figure{min-width:0}.kicker{display:flex;align-items:center;gap:10px;margin-bottom:16px}.kicker:before{content:"";width:24px;height:2px;background:var(--red)}.kicker span{opacity:.72}
+h2{font-size:clamp(35px,4.7vw,68px);font-weight:550;line-height:1.04;letter-spacing:-.063em;text-wrap:balance;margin:0 0 17px}h2 em{font-family:Georgia,"Times New Roman",serif;font-weight:400;color:var(--red)}.lead{margin:0 0 12px;font-size:clamp(1rem,1.35vw,1.14rem);line-height:1.48;max-width:51ch}.lead:last-child{margin-bottom:0}.resource{display:inline-block;color:var(--red);font-weight:600;margin:6px 0;text-underline-offset:4px}
+figure{margin:0}.art{position:relative;padding:16px 0}.figtitle{margin-bottom:18px;text-transform:uppercase;letter-spacing:.09em;font-size:.69rem}.figtitle:before{content:"";display:inline-block;width:5px;height:5px;background:var(--red);border-radius:50%;margin:0 8px 2px 0}figcaption{border-top:1px solid #9faea2;padding-top:9px;color:#41534a;font-size:.74rem;line-height:1.48}
+.lens{width:100%;height:auto;max-height:230px;display:block}.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{padding:4px 9px;border:1px solid #aeb9a9;border-radius:25px;font-size:.79rem;line-height:1.35}.lens+.chips{justify-content:center}
+.flow{display:flex;gap:14px;align-items:stretch}.node{position:relative;display:grid;place-items:center;flex:1;min-width:0;border:1px solid #9eafa2;border-radius:8px;padding:12px 5px;text-align:center;background:#f9f8ee88;font-weight:620;font-size:.85rem}.node+.node:before{content:'→';position:absolute;left:-14px;color:var(--red);width:14px}.fork>div{display:grid;grid-template-columns:1fr 40px 1.1fr;gap:8px;align-items:center;margin-bottom:16px}.fork small,.timeline small,.transcript small,.ledger small,.rule small{color:#4d5d53;font-size:.82rem}.breakline,.route,.bridge{height:2px;background:repeating-linear-gradient(to right,#98654d 0 5px,transparent 5px 9px)}.route{background:#527367}.before,.after{padding-block:12px;border-top:1px solid #a5b4a7}.before small,.after small{display:block;color:var(--red);margin-bottom:6px}.before .flow{max-width:70%}.after .node:nth-child(2){border-color:var(--red)}
+.rows{position:relative}.row{display:grid;grid-template-columns:minmax(85px,.72fr) 1.35fr;padding:10px 0;gap:12px;border-top:1px solid #aebbae}.row strong{font-size:.96rem}.row span{font-size:.9rem}.types .row,.layers .row,.skills .row,.brief .row{border-left:3px solid #879e8f;padding-left:9px}.rings{height:72px;display:flex;align-items:center;padding-left:16px}.rings i{height:60px;width:60px;border:1px solid var(--red);border-radius:50%;margin-left:-13px}.rings i:nth-child(2){border-color:#597564}.rings i:nth-child(3){border-color:#8b9b89}
+.timeline{position:relative;padding-left:10px}.timeline:before{content:'';position:absolute;left:15px;top:15px;bottom:15px;width:1px;background:#81998b}.timeline>div{position:relative;padding:3px 0 13px 28px}.timeline i{position:absolute;left:0;top:9px;width:11px;height:11px;border-radius:50%;background:#c9dcd0;border:2px solid #546f61}.timeline strong,.timeline small{display:block}
+.stairs,.gains{list-style:none;padding:0;margin:0}.stairs li{display:flex;gap:10px;align-items:baseline;margin-left:calc(var(--i)*6%);width:calc(100% - var(--i)*6%);background:linear-gradient(90deg,#d1dfd4,#ecede1);border-left:3px solid #5b7767;border-top:1px solid #a3b5a5;padding:8px 12px}.stairs li:last-child{border-left-color:var(--red)}.stepnum{color:var(--red)}.matrix{width:100%;border-collapse:collapse;font:550 .79rem var(--mono)}.matrix th,.matrix td{padding:8px 3px;text-align:center;border-bottom:1px solid #b2c0b3}.matrix th:first-child{text-align:left;width:42%;font:600 .85rem system-ui}.matrix .yes{background:#bfd3c3;color:#426253}.matrix .empty{color:#6e7c70}
+.wideview{grid-template-columns:.75fr 1.4fr}.gains{counter-reset:g}.gains li{counter-increment:g;border-top:1px solid #b7c1b4;padding:9px 0 9px 33px;position:relative;font-size:.95rem}.gains li:before{content:'0' counter(g);position:absolute;left:0;top:12px;font:550 .73rem var(--mono);color:var(--red)}.gains strong{display:block}.feedback{border:1px solid #ac7566;border-top:0;border-radius:0 0 20px 20px;text-align:center;margin:0 9% 12px;padding:12px 6px 5px;color:var(--red);position:relative}.feedback i{position:absolute;bottom:-3px;left:50%;width:5px;height:5px;background:var(--red);border-radius:50%}
+.ticket,.rule,.stamp{background:#f6f7edaa;border:1px solid #acb9ac;padding:14px;border-radius:9px}.ticket p{font-size:.9rem;margin:5px 0 10px}.inrow{padding:9px 6px;border-bottom:1px solid #adbaae;font-size:.9rem}.ledger{display:flex;gap:12px;margin:18px 0}.ledger>div{flex:1}.ledger small,.ledger strong,.ledger del,.rule small,.rule strong{display:block}.ledger strong,.ledger del{font:500 clamp(26px,3vw,42px)/1.2 Georgia,serif}.ledger del{text-decoration-color:var(--red)}.rule{border-left:3px solid var(--red)}.rule small{color:var(--red);font-family:var(--mono)}
+.verbs>div{border-bottom:1px solid #a4b7aa;padding:10px 0 10px calc(var(--i)*4px);font-size:clamp(1.02rem,1.8vw,1.4rem);font-weight:540}.verbs>div:before{content:'↗';margin-right:12px;color:var(--red)}.orbit{height:190px;position:relative}.orbit:before{content:'';position:absolute;inset:15% 13%;border:1px solid #688879;border-radius:50%;transform:rotate(-8deg)}.orbit i{position:absolute;inset:15% 13%;border-radius:50%;border:2px solid transparent;border-top-color:var(--red)}.orb{position:absolute;transform:translate(-50%,-50%);background:#edf1e5;border:1px solid #adbbaa;border-radius:18px;padding:7px 10px;white-space:nowrap;font-size:.84rem}.o0{top:15%;left:44%}.o1{top:57%;left:73%}.o2{top:81%;left:35%}
+.product{text-align:center}.product .owner{display:inline-block;border:1px solid var(--red);border-radius:50%;font:italic 1.55rem Georgia;padding:22px;color:var(--red)}.bridge{height:40px;width:1px;background:#9e7361;margin:auto}.product .chips{justify-content:center}.voice{height:135px;display:flex;gap:5px;align-items:center;justify-content:center}.voice i{width:5px;height:var(--h);border-radius:4px;background:#658776}.voice+.chips{justify-content:center}.transcript>div{display:grid;grid-template-columns:1fr 1.3fr;gap:12px;border-bottom:1px solid #acb8ad;padding:10px 2px}.stamp{font-size:.76rem;margin-top:12px;color:var(--red)}
+footer{padding-block:13px}.track{display:inline-block;width:70px;height:3px;background:#d3d9ce;vertical-align:middle;margin-left:10px}.track i{display:block;height:100%;background:var(--red);width:var(--progress,0)}#next{background:#293c30;color:#fff;border-color:#293c30}#tools,#transferbox{padding-block:9px;background:#e6ede1;font-size:.81rem}#tools{flex-wrap:wrap}#saved{color:#425746}#transferbox textarea{display:block;width:100%;height:90px;font:12px var(--mono)}.editing [data-copy]{outline:1px dashed #9f8c72;outline-offset:2px;cursor:text}.editing [data-copy]:focus{background:#fffaf0;outline:2px solid var(--red)}[data-copy]{overflow-wrap:anywhere}.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}[hidden]{display:none!important}.scene:not([hidden]) *{animation-play-state:var(--play,running)!important}
+
+@media(min-width:1220px){#deck{margin:18px auto}}@media(max-width:850px){.scene{min-height:420px;gap:22px}.flow{gap:11px}.node+.node:before{left:-12px;width:12px}.node{font-size:.77rem}.row{gap:8px}.routing .node{padding-inline:2px}}@media(max-width:640px){.scene,.wideview{grid-template-columns:1fr;min-height:0;gap:16px}.scene{padding-block:23px}header{padding-block:11px}.brand{font-size:.76rem}.issue{display:none}#chapters{gap:6px 15px;min-height:0}#chapters button{font-size:.69rem}.kicker{margin-bottom:11px}.art{padding:8px 0}.figtitle{margin-bottom:10px}.lens{max-height:148px}.lead{font-size:.97rem}.row{padding-block:7px}.wideview h2{margin-bottom:0}.matrix th,.matrix td{padding:5px 2px}.rings{height:54px}.rings i{height:44px;width:44px}.track{width:38px}.orbit{height:140px}.voice{height:85px}.actions{gap:5px}h2{font-size:clamp(32px,8.5vw,44px)}footer{padding-block:8px}}
+@media print{header,#tools,#transferbox,#chapters,footer{display:none!important}.scene,.scene[hidden]{display:grid!important;min-height:auto;break-after:page;padding:20px;animation:none}.scene *{animation:none!important}#deck{overflow:visible}.scene:last-of-type{break-after:auto}}
+.lens{aspect-ratio:475 / 230}.gains li{--i:0}.gains li:nth-child(2){--i:1}.gains li:nth-child(3){--i:2}.gains li:nth-child(4){--i:3}.gains li:nth-child(5){--i:4}
+
+#deck{max-width:none;margin:0;border-radius:0}
+.standalone #deck{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.standalone .scene{flex:1 0 auto}
+.scene,header,footer,#chapters,#tools,#transferbox{padding-inline:max(clamp(16px,5vw,88px),calc((100% - 1500px)/2))}
+.scene{align-content:center}
+.issue{display:inline-block;white-space:normal}
+[data-page="7"] .copy,[data-page="15"] .copy{max-width:62rem}
+[data-page="7"],[data-page="15"]{grid-template-columns:1fr;gap:12px}
+[data-page="7"] .lead,[data-page="15"] .lead{max-width:80ch}
+.columns{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;gap:clamp(4px,1vw,18px);border-bottom:1px solid #6a847d}
+.columns li{text-align:center}.bar{height:calc(18px + var(--level)*clamp(14px,2.4vh,30px));border-radius:4px 4px 0 0;background:#97b9ba;color:#203a3b;display:grid;place-items:start center;padding-top:5px}
+.columns li:nth-child(2) .bar{background:#83aaad}.columns li:nth-child(3) .bar{background:#679498}.columns li:nth-child(4) .bar{background:#517d82;color:white}.columns li:nth-child(5) .bar{background:#3e696f;color:white}.bar b{font:500 clamp(20px,2.4vw,36px)/1.1 Georgia,serif}
+.barlabel{display:block;font-size:clamp(.8rem,1.3vw,1.1rem);padding:4px 3px 9px}
+.folders{display:grid;gap:21px;padding-top:10px}
+.folders>div{border:1px solid var(--edge);background:var(--folder);border-radius:0 6px 6px 6px;position:relative;padding:12px 16px;display:grid;grid-template-columns:minmax(5em,.6fr) 1.5fr;gap:10px;align-items:baseline;--folder:#d8e6db;--edge:#98b2a1}
+.folders>div:before{content:'';position:absolute;bottom:100%;left:-1px;width:24%;height:8px;background:var(--folder);border:1px solid var(--edge);border-bottom:0;border-radius:5px 8px 0 0}
+.folders>div:nth-child(2){--folder:#e0e7e4;--edge:#9cafa9;margin-left:4%}.folders>div:nth-child(3){--folder:#f1dfd1;--edge:#bfab9c;margin-left:8%}
+.proof,.interview{padding:0 0 0 15px;border-left:1px solid #729482;display:grid;gap:18px}
+.proof>div,.interview>div{position:relative;padding:4px 0 4px 10px}
+.proof>div:before,.interview>div:before{content:'';position:absolute;left:-20px;top:11px;width:7px;height:7px;background:#48685a;border:1px solid #48685a;border-radius:50%}
+.proof>div:last-child:before{background:#a65742;border-color:#a65742}
+.proof strong,.minutes strong,.interview strong,.cycle-steps strong{display:block}.proof span,.interview span,.ports span,.cycle-steps span,.minutes-fields span,.folders span{font-size:.94rem}
+.proof strong{font:500 clamp(22px,2.7vw,34px)/1.25 Georgia,serif;margin-bottom:3px}
+.cycle-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;border-bottom:1px solid #849d8d;padding-bottom:18px}
+.cycle-steps>div{position:relative}.cycle-steps>div+div:before{content:'→';position:absolute;left:-23px;color:var(--red)}
+.cycle-steps strong{margin-bottom:5px}.scene[data-page="15"] figcaption{border:0}.scene[data-page="15"] figcaption:before{content:'↳ ';color:var(--red)}
+[data-page="16"]{display:grid;grid-template-columns:1fr;text-align:center}.scene[data-page="16"] .copy{width:min(100%,1020px);margin:auto}.scene[data-page="16"] .kicker{justify-content:center}.scene[data-page="16"] h2{font-size:clamp(34px,5vw,82px);margin-bottom:26px}.scene[data-page="16"] .lead{margin:12px auto;max-width:57ch}.scene[data-page="16"] .lead:first-of-type{font-weight:620;font-size:clamp(1.05rem,2vw,1.45rem)}
+.environment{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:24px}
+.engine{background:#294439;color:#fff8e9;padding:16px 12px;border-radius:6px;position:relative;font:500 1.24rem Georgia,serif}
+.engine:after,.ports>div:before{content:'';position:absolute;height:1px;width:12px;top:50%;background:#738e7f}.engine:after{left:100%}
+.ports{display:grid;gap:5px;position:relative}.ports:before{content:'';position:absolute;left:-12px;top:0;bottom:0;border-left:1px solid #738e7f}
+.ports>div{position:relative;background:#f4f4e9;border:1px solid #b5c3b4;border-radius:4px;padding:7px 10px}.ports>div:before{right:100%}.ports strong,.ports span{display:block}.ports span{font-size:.84rem;color:#37483e}
+.minutes{background:#fbfaf3;border:1px solid #bac5b8;border-top:4px solid #516b5b;padding:clamp(16px,2.2vw,30px);box-shadow:4px 5px 0 #c6d1c5}
+.paper-title{font:500 1.7rem Georgia,serif;margin-bottom:12px}.minutes-fields>div{padding:10px 0;border-top:1px solid #d1d8cc}
+@media(min-width:851px){
+ .scene:is([data-page="3"],[data-page="5"],[data-page="11"],[data-page="17"],[data-page="19"]) .copy{grid-column:2;grid-row:1}
+ .scene:is([data-page="3"],[data-page="5"],[data-page="11"],[data-page="17"],[data-page="19"]) figure{grid-column:1;grid-row:1}
+ [data-page="15"]{max-width:none}.scene[data-page="15"] .copy,.scene[data-page="15"] figure{width:min(100%,1080px);margin-inline:auto}
+}
+@media(max-width:700px){
+ .scene,.wideview{grid-template-columns:minmax(0,1fr);gap:18px;padding-block:22px;min-height:0}
+ header{flex-wrap:wrap;gap:6px}header .actions{margin-left:auto;max-width:100%}.issue{font-size:.69rem}
+ .environment{gap:20px}.engine{font-size:1.04rem;padding:10px 7px}.engine:after,.ports>div:before{width:10px}.ports:before{left:-10px}
+ .folders>div{padding:10px;grid-template-columns:.7fr 1.4fr}.proof{gap:9px}
+ .columns{position:relative;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start;gap:6px;border:0}
+ .columns li{display:flex;flex-direction:column-reverse;justify-content:end;align-items:stretch}
+ .columns .bar{height:calc(18px + var(--level)*10px);margin-top:calc((5 - var(--level))*10px)}
+ .barlabel{font-size:.76rem;line-height:1.18;padding:7px 0 0;hyphens:auto}
+}
+@media(max-width:480px){
+ header{display:grid;grid-template-columns:1fr auto;gap:3px 10px}header .actions{display:contents}header .issue{grid-row:2;grid-column:1}header #edit{grid-row:1/3;grid-column:2}
+ .cycle-steps{grid-template-columns:1fr;gap:14px;padding-left:17px;border-left:1px solid #8da296;border-bottom:0;padding-bottom:0}.cycle-steps>div+div:before{content:''}
+ .columns{display:grid;grid-template-rows:repeat(6,auto);gap:0 5px}
+ .columns li{display:contents}.columns li .bar{grid-column:var(--level);grid-row:1}.columns .barlabel{grid-column:1/-1;grid-row:calc(1 + var(--level));text-align:start;font-size:.84rem;line-height:1.3;padding:4px 0;display:flex;align-items:baseline;gap:8px}.columns .barlabel:before{counter-increment:none;content:attr(data-level);font:500 .78rem var(--mono);color:#516c62}
+ .environment{grid-template-columns:1fr;gap:13px}.engine{justify-self:start}.engine:after{left:10px;top:100%;height:13px;width:1px}.ports{padding-left:20px}.ports:before{left:10px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .matrix .yes{animation:revealcol 13s ease-in-out infinite;animation-delay:calc(var(--i)*1.5s)}
+ @keyframes revealcol{0%,55%,100%{background:#bfd3c3}25%{background:#e4c3a9}}
+ .gains li:before{animation:gain-index 22s ease-in-out infinite;animation-delay:calc(var(--i)*2.5s)}
+ @keyframes gain-index{0%,55%,100%{opacity:1}25%{opacity:.83}}
+}
+.level-index{display:block;color:#396d76;font:600 clamp(24px,3vw,40px)/1.1 system-ui}.bar b{visibility:hidden}
+@media(min-width:701px){.columns li{text-align:left}.barlabel{padding:3px 0 10px}.bar{border-radius:5px}}
+@media(max-width:700px){.level-index{display:none}.bar b{visibility:visible}}
+#ask{border-color:var(--red);color:var(--red)}#ask:hover{background:var(--red);color:#fff}#deck:hover #ask{box-shadow:0 0 0 3px rgba(152,69,55,.12)}#askbox button{border:1px solid #c2cdc1;border-radius:24px;padding:7px 14px;background:transparent}#askbox{border:1px solid #c2cdc1;border-radius:14px;padding:22px;max-width:460px;width:calc(100% - 32px);color:#212923;background:#f2f5f7}#askbox::backdrop{background:rgba(33,41,35,.35)}#askbox h3{margin:0 0 6px;font-size:1.1rem}#askbox p{margin:0 0 12px;color:#52625b;font-size:.86rem}#askbox textarea{width:100%;min-height:110px;padding:10px;border:1px solid #c2cdc1;border-radius:10px;background:#fff;resize:vertical}#askbox .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:12px}#askbox [hidden]{display:none}#askbox textarea{font:inherit;font-size:16px}#askbox #askhint{margin-top:8px}#askbox .primary{text-decoration:none;border:1px solid #984537;border-radius:24px;padding:8px 14px;background:#984537;color:#fff;font-size:.88rem}#askbox button:disabled{opacity:.55;cursor:default}@media(max-width:700px){#ask{padding:7px 10px}}.footnote{margin:14px 0 0;font-size:.82rem;line-height:1.4;color:#52625b}@media(max-width:700px){#deck{overflow:clip}footer{position:sticky;bottom:0;z-index:20;background:#f2f5f7;border-top:1px solid #c2cdc1;padding-bottom:max(8px,env(safe-area-inset-bottom));box-shadow:0 -6px 16px rgba(33,41,35,.06)}footer button{white-space:nowrap}footer .actions button{padding:7px 11px}footer .track{width:28px}}@media(max-width:700px){#deck .scene{align-content:start;row-gap:34px;padding-block:26px 36px}#deck .lead{font-size:16px;line-height:1.5}#deck .lead+.lead{margin-top:12px}#chapters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:18px;padding-block:6px}#chapters::-webkit-scrollbar{display:none}#chapters button{flex:none;white-space:nowrap}header .issue{text-wrap:balance}#deck .figtitle{margin-bottom:14px}#deck figcaption{margin-top:18px;font-size:12px;line-height:1.5}#deck :is(.fork,.folders,.timeline,.ports,.interview,.cycle-steps,.minutes-fields,.rule,.ticket,.rows)>div>strong,#deck .ticket>strong,#deck .rows .row>strong,#deck .rule>strong{font-size:14.5px;line-height:1.3}#deck :is(.folders,.proof,.cycle-steps,.interview,.minutes-fields)>div>span,#deck .rows .row>span,#deck .ticket>p,#deck .inrow,#deck :is(.fork,.timeline)>div>small,#deck .ports>div>span{font-size:13.5px;line-height:1.4}#deck .proof>div>strong{font-size:19px}#deck .ledger>div>:is(del,strong){font-size:22px}#deck .paper-title{font-size:20px}#deck .engine>strong{font-size:15.5px}#deck .rows .row{padding-block:10px}#deck .timeline,#deck .cycle-steps,#deck .interview,#deck .minutes-fields,#deck .proof{row-gap:16px}#deck .minutes-fields>div>span{display:block}footer>div:first-child{display:flex;align-items:center;gap:8px;white-space:nowrap;flex:none}#chapters{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:24px}}@media(max-width:420px){footer .track{display:none}}#deck .rows .row:last-child{border-bottom:1px solid #aebbae}#deck figure:has(.rows) figcaption{border-top:0;padding-top:0}@media(max-width:700px){#deck .rows .row{display:block;border-left:0;padding:12px 0}#deck .rows .row>strong{display:block;margin-bottom:3px}#deck .rows .row>span{display:block;color:#41534a}#deck .verbs>div{display:grid;grid-template-columns:24px 1fr;align-items:baseline;padding:13px 0;font-size:17px;line-height:1.35}#deck .verbs>div:before{margin:0}#deck .verbs>div:first-child{border-top:1px solid #a4b7aa}#deck ol.columns{display:flex;flex-direction:column;gap:14px;border:0;padding:0;margin:0}#deck .columns li{display:grid;grid-template-columns:26px 1fr;grid-template-rows:auto auto;column-gap:10px;row-gap:7px;align-items:center;text-align:left}#deck .columns .level-index{display:block;grid-column:1;grid-row:1/3;align-self:center;font:500 22px/1 Georgia,serif;color:#3e696f}#deck .columns .barlabel{grid-column:2;grid-row:1;display:block;font-size:14.5px;line-height:1.3;padding:0;text-align:left}#deck .columns .barlabel:before{content:none}#deck .columns li .bar{grid-column:2;grid-row:2;height:8px;width:calc(var(--level)*20%);margin:0;padding:0;border-radius:4px}#deck .columns .bar b{display:none}}
+#deck .scene.stacked{grid-template-columns:minmax(0,1fr);row-gap:30px}
+#deck .scene.stacked .copy,#deck .scene.stacked figure{grid-column:1;grid-row:auto;width:100%;max-width:none;margin:0}
+#deck .scene.stacked .lead{max-width:72ch}
+/* chain of six */
+.chain6{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding-bottom:22px}
+.chain6 .c6{position:relative;display:flex;flex-direction:column;gap:8px;min-height:176px;padding:13px 13px 15px;background:#f4f4e9;border:1px solid #c9d3c6;border-top:3px solid var(--c);border-radius:6px}
+.chain6 .c6:not(:last-of-type):after{content:'';position:absolute;right:-10px;top:24px;width:8px;height:8px;border-top:1.5px solid #8da296;border-right:1.5px solid #8da296;transform:rotate(45deg) scale(.8)}
+.c6h{display:flex;flex-direction:column;gap:3px}
+.c6n{font:550 .7rem/1 var(--mono);color:#6b7d74;letter-spacing:.06em}
+.c6h strong{font-size:1.05rem;line-height:1.2}
+.c6h code{font:550 .74rem/1.3 var(--mono);color:#517d82;word-break:break-all}
+.c6:last-of-type .c6h code{color:#984537}
+.c6d{font-size:.86rem;line-height:1.42;color:#37483e}
+.chain6 .rail{position:absolute;left:0;right:0;bottom:4px;height:2px;background:#d3dbd1;border-radius:2px}
+.chain6 .rail i{position:absolute;top:50%;left:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#984537;box-shadow:0 0 0 4px rgba(152,69,55,.16);opacity:0}
+.ex6 .c6h{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.ex6 .c6h code{flex-basis:100%;order:3}
+.ex6 .c6d{font-size:.9rem;color:#212923;order:2}
+/* stack map */
+.stackmap{display:grid;gap:12px}
+.sgrp{display:grid;grid-template-columns:minmax(0,1fr) 118px;gap:14px;align-items:stretch}
+.slayers{display:grid;gap:6px}
+.sl{display:grid;grid-template-columns:22px max-content minmax(0,1fr);align-items:baseline;gap:4px 12px;padding:11px 14px;background:#f4f4e9;border:1px solid #c9d3c6;border-radius:6px;transition:none}
+.sl b{font:500 1.05rem/1 Georgia,serif;color:#3e696f}
+.sl strong{font-size:1rem}
+.sl span{font-size:.86rem;color:#52625b}
+.mine .sl{background:#e7efe6;border-color:#7fa08c}
+.base .sl{background:transparent;border:1px dashed #c3cac0}
+.base .sl b,.base .sl strong,.base .sl span{color:#97a29b;font-weight:500}
+.sbr{position:relative;display:flex;align-items:center;padding-left:18px;font:550 .7rem/1.35 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#52625b}
+.sbr:before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:9px;border:1.5px solid currentColor;border-left:0;border-radius:0 7px 7px 0;opacity:.7}
+.mine .sbr{color:#984537}
+.base .sbr{color:#9aa39d}
+/* tiers */
+.tiers{display:grid;gap:0}
+.tier{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 16px;padding:15px 18px;border-radius:8px;width:calc(76% + var(--k)*12%)}
+.tier[style*="--k:2"]{background:#3e696f;color:#fdfbf4}
+.tier[style*="--k:1"]{background:#c9dcd5}
+.tier[style*="--k:0"]{background:#eef2ea;border:1px solid #c9d3c6}
+.tt strong{display:block;font-size:1.06rem}
+.tt span{display:block;font-size:.88rem;opacity:.85}
+.who{font:550 .72rem/1.3 var(--mono);font-style:normal;white-space:nowrap;opacity:.85}
+.who:before{content:'';display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:currentColor;opacity:.6}
+.note{position:absolute;right:-12px;top:-10px;padding:3px 9px;font:550 .66rem/1.2 var(--mono);font-style:normal;color:#fff;background:#984537;border-radius:12px;box-shadow:0 6px 14px -6px rgba(152,69,55,.6);opacity:0}
+.tier[style*="--k:0"] .note{opacity:1}
+.gate{padding:7px 0 7px 18px;font:550 .72rem/1.2 var(--mono);color:#52625b}
+/* ladder */
+.ladder{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end}
+.ladder li{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ladder b{font:500 clamp(22px,2.2vw,30px)/1 Georgia,serif;color:#3e696f}
+.lt strong{display:block;font-size:1rem;line-height:1.25}
+.lt span{display:block;font-size:.86rem;line-height:1.38;color:#52625b;margin-top:3px}
+.ladder .step{position:relative;display:block;height:calc(14px + var(--s)*30px);background:#e9eee6;border-top:4px solid #a9c1bd;border-radius:3px 3px 0 0}
+.ladder li:nth-child(2) .step{border-top-color:#83aaad}.ladder li:nth-child(3) .step{border-top-color:#5d8a8f}.ladder li:nth-child(4) .step{border-top-color:#3e696f}
+.ladder .step:after{position:absolute;left:8px;top:8px;font:550 .66rem/1.2 var(--mono);opacity:0}
+.ladder li:nth-child(4) .step:after{content:'ошибка';color:#984537}
+.ladder li:nth-child(3) .step:after{content:'↓ ступень ниже';color:#3e696f}
+@media(prefers-reduced-motion:no-preference){
+ .chain6 .c6{animation:c6on 12s ease-in-out infinite;animation-delay:calc(.5s + var(--i)*2s)}
+ .chain6 .rail i{animation:railx 12s linear .5s infinite}
+ @keyframes c6on{0%,22%,100%{transform:none;box-shadow:0 0 0 0 rgba(33,41,35,0);background:#f4f4e9}5%,15%{transform:translateY(-4px);box-shadow:0 14px 24px -16px rgba(33,41,35,.55);background:#fffdf7}}
+ @keyframes railx{0%{left:4%;opacity:0}4%{opacity:1}92%{opacity:1}100%{left:96%;opacity:0}}
+ .stackmap .mine .sl,.stackmap .top .sl{animation:slpulse 12s ease-in-out infinite;animation-delay:calc(.5s + var(--k)*1.4s)}
+ @keyframes slpulse{0%,25%,100%{box-shadow:0 0 0 0 rgba(152,69,55,0);border-color:var(--bc,#c9d3c6);translate:0 0}8%,16%{box-shadow:0 0 0 4px rgba(152,69,55,.2),0 10px 20px -14px rgba(152,69,55,.6);border-color:#984537;translate:5px 0}}
+ .mine .sl{--bc:#7fa08c}
+ .tier .note{animation:tnote 9s ease-in-out infinite}
+ .tier[style*="--k:0"] .note{animation-name:tnote0}
+ .tier[style*="--k:1"] .note{animation-name:tnote1}
+ .tier[style*="--k:2"] .note{animation-name:tnote2}
+ @keyframes tnote0{0%,26%{opacity:1;transform:none}32%,100%{opacity:0;transform:translateY(-14px)}}
+ @keyframes tnote1{0%,33%{opacity:0;transform:translateY(14px)}39%,59%{opacity:1;transform:none}65%,100%{opacity:0;transform:translateY(-14px)}}
+ @keyframes tnote2{0%,66%{opacity:0;transform:translateY(14px)}72%,94%{opacity:1;transform:none}100%{opacity:0}}
+ .gate span{display:inline-block;animation:gate 9s ease-in-out infinite;animation-delay:calc(var(--k)*3s)}
+ @keyframes gate{0%,22%,40%,100%{color:#52625b;transform:none}28%,34%{color:#984537;transform:translateY(-2px)}}
+ .ladder .step{animation:9.6s ease-in-out .5s infinite both}
+ .ladder li:nth-child(1) .step{animation-name:lad1}.ladder li:nth-child(2) .step{animation-name:lad2}.ladder li:nth-child(3) .step{animation-name:lad3}.ladder li:nth-child(4) .step{animation-name:lad4}
+ .ladder li:nth-child(4) .step:after{animation:ladtag4 9.6s ease-in-out .5s infinite both}
+ .ladder li:nth-child(3) .step:after{animation:ladtag3 9.6s ease-in-out .5s infinite both}
+ @keyframes lad1{0%,18%,100%{background:#e9eee6}3%,14%{background:#cfe0d8}}
+ @keyframes lad2{0%,19%,40%,100%{background:#e9eee6}23%,36%{background:#cfe0d8}}
+ @keyframes lad3{0%,40%,62%,96%,100%{background:#e9eee6}44%,58%{background:#cfe0d8}72%,90%{background:#cfe0d8}}
+ @keyframes lad4{0%,58%,100%{background:#e9eee6;border-top-color:#3e696f}60%{background:#cfe0d8}62%,68%{background:#f3d9cf;border-top-color:#984537}72%{background:#e9eee6;border-top-color:#3e696f}}
+ @keyframes ladtag4{0%,60%,74%,100%{opacity:0}63%,70%{opacity:1}}
+ @keyframes ladtag3{0%,70%,94%,100%{opacity:0}74%,90%{opacity:1}}
+}
+@media(max-width:900px) and (min-width:701px){.chain6{grid-template-columns:repeat(3,minmax(0,1fr))}.chain6 .c6:nth-of-type(3):after{display:none}.chain6 .rail{display:none}}
+@media(max-width:700px){
+ .chain6{grid-template-columns:minmax(0,1fr);gap:8px;padding:0 0 0 22px}
+ .chain6 .c6{min-height:0;padding:11px 13px 12px;gap:5px}
+ .chain6 .c6:after{display:none}
+ .c6h{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+ .c6h strong{font-size:14.5px}.c6h code{font-size:11.5px;margin-left:auto}
+ .ex6 .c6h code{flex-basis:auto;order:0}
+ .c6d,.ex6 .c6d{font-size:13.5px;line-height:1.4}
+ .chain6 .rail{left:6px;right:auto;top:4px;bottom:4px;width:2px;height:auto}
+ .chain6 .rail i{left:50%;top:0}
+ @media(prefers-reduced-motion:no-preference){.chain6 .rail i{animation-name:raily}@keyframes raily{0%{top:3%;opacity:0}4%{opacity:1}92%{opacity:1}100%{top:97%;opacity:0}}}
+ .sgrp{grid-template-columns:minmax(0,1fr);gap:6px}
+ .sbr{order:-1;padding-left:0;font-size:11px}.sbr:before{display:none}
+ .sl{grid-template-columns:20px minmax(0,1fr);padding:10px 12px}.sl strong{font-size:14.5px}.sl span{grid-column:2;font-size:13.5px}
+ .tier{width:calc(88% + var(--k)*6%);grid-template-columns:minmax(0,1fr);padding:13px 14px}
+ .tt strong{font-size:14.5px}.tt span{font-size:13.5px}.who{font-size:11px}
+ .note{right:-6px}
+ .ladder{grid-template-columns:minmax(0,1fr);gap:14px}
+ .ladder li{display:grid;grid-template-columns:26px minmax(0,1fr);grid-template-rows:auto auto;gap:7px 10px;align-items:center}
+ .ladder b{grid-row:1/3;font-size:22px}
+ .lt strong{font-size:14.5px}.lt span{font-size:13.5px}
+ .ladder .step{grid-column:2;height:10px;width:calc(var(--s)*25%);border-top:0;border-radius:5px;background:#e1e8df;box-shadow:inset 0 0 0 1px #c9d3c6}
+ .ladder li{position:relative}.ladder .step{position:static}.ladder .step:after{left:auto;right:0;top:3px;white-space:nowrap;padding:2px 7px;border-radius:10px;background:#f2f5f7}
+}
+
+mark.hl{color:inherit;padding:.1em .2em;margin:0 -.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24' preserveAspectRatio='none'%3E%3Cpath d='M3 7.5C40 4.8 92 6.2 150 4.9S252 3.6 297 6.4l-1.6 12.3C250 20.6 200 18.4 150 19.6S52 21.6 5.2 18.2C2.6 14 1.8 10.6 3 7.5Z' fill='%23ffd54a' fill-opacity='.44'/%3E%3C/svg%3E") 0 55%/100% 100% no-repeat}
+.lead,figcaption{text-wrap:pretty}
+.c6tag{align-self:flex-start;margin-top:2px;padding:2px 8px;border-radius:10px;background:rgba(255,221,87,.6);font:550 .66rem/1.3 var(--mono);font-style:normal;color:#212923}
+.ex6 .c6tag{display:none}
+@media(prefers-reduced-motion:no-preference){
+}
+@media(prefers-reduced-motion:no-preference){#ask{animation:askp 3.4s ease-out 2.5s infinite}@keyframes askp{0%{box-shadow:0 0 0 0 rgba(152,69,55,.32)}60%,100%{box-shadow:0 0 0 9px rgba(152,69,55,0)}}}
+@media(max-width:700px){.c6tag{margin:0 0 0 2px;align-self:center}}
+.brand .logo{width:24px;height:24px;vertical-align:-7px;margin-right:9px}</style><style id="weeks23-style">
+/* недели 2–3 · меню недель */
+header{gap:18px;flex-wrap:wrap}
+.weeks{display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:24px;background:rgba(255,255,255,.4)}
+.weeks a{font:550 .76rem/1.2 var(--mono);padding:6px 13px;border-radius:20px;color:var(--mute);text-decoration:none;white-space:nowrap}
+.weeks a[aria-current=page]{background:#293c30;color:#fff}
+.weeks a:not([aria-current]):hover{color:var(--red)}
+@media(max-width:900px){header .issue{display:none}}
+@media(max-width:640px){header{row-gap:10px}.weeks a{flex:1;text-align:center;padding:7px 8px;font-size:.72rem}.weeks .wl{display:none}#edit .et{display:none}}
+/* заголовки */
+h2.long{font-size:clamp(28px,3.3vw,48px);letter-spacing:-.045em}h2.mid{font-size:clamp(30px,3.9vw,56px)}h2.cover{font-size:clamp(32px,4.1vw,60px)}
+.eyebrow{font:550 .77rem/1.4 var(--mono);color:var(--red);text-transform:uppercase;letter-spacing:.08em;margin:0 0 10px}
+/* код и файлы */
+.codewrap{position:relative;padding-top:21px;margin-bottom:14px}
+.codewrap .fname{position:absolute;top:0;left:0;font:550 .66rem/1 var(--mono);padding:6px 11px 5px;border:1px solid #b6c4c2;border-bottom:0;border-radius:6px 6px 0 0;background:rgba(255,255,255,.6);color:var(--mute)}
+.code{font:500 .78rem/1.58 var(--mono);background:rgba(255,255,255,.6);border:1px solid #b6c4c2;border-radius:0 8px 8px 8px;padding:13px 15px;margin:0;white-space:pre-wrap;color:#212923;overflow-wrap:anywhere}
+.flow+.codewrap{margin-top:18px}.codewrap+.chips,.codewrap+.folders{margin-top:4px}
+.heads{display:grid;grid-template-columns:repeat(15,1fr);gap:5px;margin:6px 0 6px}
+.heads i{height:9px;border-radius:2px;background:#aab8b5;opacity:.55}.heads i.on{background:var(--red);opacity:1}
+.headsnote{display:block;font:550 .7rem/1.3 var(--mono);color:var(--red);margin:4px 0 12px}
+/* цепочки */
+.node small{display:block;font:550 .64rem/1.2 var(--mono);color:var(--mute);font-weight:500;margin-top:2px}
+.node.ai{border-color:var(--red);color:var(--red)}
+.node.code{background:rgba(255,255,255,.35);color:var(--mute);font-weight:550}
+.node.past{opacity:.6;border-style:dashed}
+.chainrow{display:grid;grid-template-columns:repeat(5,1fr) 18px 1.3fr;gap:9px;align-items:center;margin-bottom:14px}
+.chainrow .node{padding:10px 3px;font-size:.8rem}.chainrow .node+.node:before{display:none}
+.chainrow .eq{color:var(--red);text-align:center;font-weight:700}
+.chainrow .res{font:500 clamp(18px,2vw,26px)/1.1 Georgia,serif;color:var(--red)}
+.chainrow .res small{display:block;font:550 .66rem/1.3 var(--mono);color:var(--mute)}
+/* списки шагов */
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:grid;grid-template-columns:2.2em 1fr;gap:8px;padding:9px 0;border-top:1px solid #aebbae;font-size:.92rem;line-height:1.42}
+.steps li b{font:550 .76rem/1.75 var(--mono);color:var(--red)}
+.steps li.alt{border-left:3px solid var(--red);padding-left:9px;grid-template-columns:1.2em 1fr}
+.toc .row{grid-template-columns:minmax(9em,.8fr) 1.4fr}
+.timeline>div.future{opacity:.55}.timeline>div.future i{background:transparent;border-style:dashed}
+/* пирамида и столбики */
+.pyr{display:grid;gap:8px;justify-items:center;padding:6px 0}
+.pyr div{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:11px 14px;border:1px solid #9eafa2;border-left:3px solid #5b7767;border-radius:6px;background:rgba(255,255,255,.35);width:var(--w);font-weight:620;font-size:.88rem}
+.pyr div small{font:550 .7rem/1.2 var(--mono);color:var(--mute);font-weight:500}
+.pyr div:first-child{border-left-color:var(--red)}
+.bars{display:grid;gap:12px}
+.bars>div{display:grid;grid-template-columns:8.5em 1fr 3.2em;gap:10px;align-items:center;font-size:.86rem}
+.bars i{display:block;height:16px;border-radius:3px;background:#5b7767;width:var(--v)}
+.bars>div:first-child i{background:var(--red)}
+.bars b{font:500 1.05rem Georgia,serif;text-align:right}
+.bars.causes{gap:8px}.bars.causes i{height:12px}
+/* таблица */
+.tbl{width:100%;border-collapse:collapse;font-size:.84rem;margin-bottom:18px}
+.tbl th{font:550 .66rem/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mute);text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid #9faea2}
+.tbl td{padding:8px 8px 8px 0;border-bottom:1px solid #c2cdc1;vertical-align:top}
+.tbl td:last-child{color:var(--red)}
+/* дорожки */
+.lanes{display:grid;gap:12px}
+.lane{display:grid;grid-template-columns:8em 1fr;gap:10px;align-items:center}
+.lane>small{font:550 .7rem/1.3 var(--mono);color:var(--mute)}
+.lane .flow{gap:8px}.lane .node{padding:9px 3px;font-size:.8rem}.lane .node+.node:before{display:none}
+.node.diff{border-color:var(--red);color:var(--red);background:#fff}
+.w23journal{margin-left:calc(8em + 10px);padding:9px 12px;border:1px dashed var(--red);border-radius:8px;font-size:.84rem}
+.w23meter{margin-left:calc(8em + 10px);font:550 .72rem/1.3 var(--mono);color:var(--mute)}
+.w23meter b{font:500 1.35rem Georgia,serif;color:var(--red);margin-left:8px}
+.w23quote{margin-left:calc(8em + 10px);font:italic 400 1.15rem/1.3 Georgia,serif;color:#3e696f}
+.ledger strong{color:var(--red)}.ledger+.headsnote{color:var(--mute)}
+.folders{margin-top:14px}
+@media(max-width:640px){.lane{grid-template-columns:1fr}.w23journal,.w23meter,.w23quote{margin-left:0}.chainrow{grid-template-columns:repeat(5,1fr);}.chainrow .eq{display:none}.chainrow .res{grid-column:1/-1}.toc .row,.bars>div{grid-template-columns:1fr 1.4fr}.bars>div{grid-template-columns:6.5em 1fr 2.6em}}
+.scene.dense .lead{font-size:clamp(.95rem,1.15vw,1.02rem);line-height:1.43;margin-bottom:9px}.scene.dense{padding-block:clamp(22px,3.4vw,44px)}
+.w23journal,.w23meter,.w23quote{text-align:left}
+/* режим правки */
+#tools{display:flex}#tools[hidden]{display:none!important}
+#deck.editing [data-edit]{outline:1px dashed #9fb0ad;outline-offset:2px;border-radius:3px;cursor:text}
+#deck.editing [data-edit]:focus{background:#fffaf0;outline:2px solid #3e696f}
+#deck.editing .resource{pointer-events:auto}
+#tools .grow{flex:1}#tools button.primary{background:#293c30;color:#fff;border-color:#293c30}
+</style></head><body><main id="deck">
+<header><div class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="16" r="6.5" fill="none" stroke="#984537" stroke-width="2.2"/><circle cx="19" cy="16" r="9.5" fill="none" stroke="#3e696f" stroke-width="2.2"/><path d="M12 9.58A6.5 6.5 0 0 1 12 22.42A9.5 9.5 0 0 1 12 9.58Z" fill="#984537"/></svg> Я / Мы про развитие</div><nav class="weeks" aria-label="Недели курса"><a href="../week-1/">Неделя 1<span class="wl"> · Контекст</span></a><a href="./" aria-current="page">Недели 2–3<span class="wl"> · Скиллы и проверки</span></a></nav><span class="issue">AI Native 2026 · Недели 2–3</span></header>
+<nav id="chapters" aria-label="Разделы"></nav>
+<div id="tools" hidden><span id="saved" class="grow" role="status"></span><button id="publish" class="primary" type="button">Сохранить на сайт</button><button id="download" type="button">Скачать HTML</button><button id="discard" type="button">Отменить правки</button><button id="forget" type="button">Забыть токен</button></div>
+<section class="scene" data-num="00" data-group="0" aria-labelledby="h00" tabindex="-1"><div class="copy"><div class="kicker">Недели 2–3 <span>/ 00</span></div><h2 id="h00" class="cover"><span data-edit>От контекста</span> <em data-edit>к скиллам, проверкам</em> <span data-edit>и первой автоматизации</span></h2><p class="lead"><span data-edit>Полученные знания на курсе AI Native 2026 · Недели 2–3. Продолжение первой недели: там был контекст, здесь то, что на нём строится.</span></p></div><figure><div class="art"><div class="figtitle"><span data-edit>Четыре части выпуска</span></div><div class="rows toc"><div class="row"><strong data-edit>Скиллы · 01–08</strong><span data-edit>Как записать способ работы, чтобы агент повторял его хорошо</span></div><div class="row"><strong data-edit>Проверки · 09–13</strong><span data-edit>Как убедиться, что агент справился, и что править, если нет</span></div><div class="row"><strong data-edit>Внедрение · 14–17</strong><span data-edit>Как довести одну функцию до работы без тебя</span></div><div class="row"><strong data-edit>Итог · 18–19</strong><span data-edit>Что считать пользой и что делать дальше</span></div></div></div><figcaption><span data-edit>Где тема продолжает первую неделю, стоит ссылка на её слайд.</span></figcaption></figure></section>
+<section class="scene" data-num="01" data-group="0" aria-labelledby="h01" tabindex="-1"><div class="copy"><div class="kicker">Скиллы · тезис двух недель <span>/ 01</span></div><h2 id="h01" class="long"><span data-edit>Осознанная автоматизация начинается</span> <em data-edit>с правильно выстроенной структуры скиллов</em> <span data-edit>с фокусом на итеративный подход и проверки</span></h2><p class="lead"><span data-edit>Первая неделя была про контекст. Теперь следующий шаг. Скилл записывает, как делать повторяющуюся работу. Проверка показывает, что агент справился.</span></p><p class="lead"><span data-edit>Модель сама не учится на повторениях, поэтому всё, что она должна помнить, лежит в файлах: в контексте, скиллах и примерах.</span></p></div><figure><div class="art"><div class="figtitle"><span data-edit>Что строится на контексте</span></div><div class="flow"><div class="node past"><span data-edit>Контекст</span><small data-edit>неделя 1</small></div><div class="node "><span data-edit>Скилл</span></div><div class="node "><span data-edit>Проверка</span></div><div class="node ai"><span data-edit>Процесс</span></div></div></div><figcaption><mark class="hl" data-edit>Нужен не идеальный, а минимально достаточный скилл: немного времени на старте, дальше экономия времени при последующих запусках.</mark></figcaption></figure></section>
+<section class="scene dense" data-num="02" data-group="0" aria-labelledby="h02" tabindex="-1"><div class="copy"><div class="kicker">Скиллы <span>/ 02</span></div><h2 id="h02"><span data-edit>Одно место</span> <em data-edit>для контекста твоей команды</em></h2><p class="lead"><span data-edit>Скиллы и автоматизации стоят на контексте. Начни со своего контура: команда, за которую ты отвечаешь, и её задачи. Ни с кем договариваться не нужно, это твоя система.</span></p><p class="lead"><span data-edit>Записи встреч, переписка и выгрузки из трекера складываются в одну папку исходников. Туда только добавляют новые файлы, старые не правят. Агент по расписанию, например каждую ночь, раскладывает новое по разделам контекста и отмечает, где новое противоречит старому. Что из этого попадает в контекст команды, решаешь ты.</span></p><p class="lead"><span data-edit>Сейчас это экономит время на поиске. Дальше на этом контексте можно построить мониторинг команды: видеть задержки и риски по задачам и людям и разбирать итоги спринта по фактам, а не по памяти.</span></p></div><figure><div class="art"><div class="figtitle"><span data-edit>Как собирается контекст команды</span></div><div class="timeline"><div class=""><i></i><strong data-edit>Встречи · Slack · YouTrack · Confluence</strong><small data-edit>исходники</small></div><div class=""><i></i><strong data-edit>Папка исходников</strong><small data-edit>только новые файлы, старые не правим</small></div><div class=""><i></i><strong data-edit>Агент по расписанию</strong><small data-edit>раскладывает по разделам, отмечает противоречия</small></div><div class=""><i></i><strong data-edit>Ты</strong><small data-edit>принять или нет</small></div><div class=""><i></i><strong data-edit>Контекст команды</strong><small data-edit>на нём работают скиллы</small></div><div class="future"><i></i><strong data-edit>Мониторинг</strong><small data-edit>задержки, риски, разбор спринта · следующий шаг</small></div></div></div><figcaption><mark class="hl" data-edit>Каждый факт живёт в одном месте. Сроки и статусы задач остаются в трекере, в контексте только ссылка на задачу.</mark></figcaption></figure></section>
+<section class="scene" data-num="03" data-group="0" aria-labelledby="h03" tabindex="-1"><div class="copy"><div class="kicker">Скиллы <span>/ 03</span></div><h2 id="h03"><span data-edit>Папка команды:</span> <em data-edit>что добавить к своей</em></h2><p class="lead"><span data-edit>Устройство личной папки было на </span><a class="resource" href="../week-1/#slide-19" data-edit>слайде 19 первой недели</a><span data-edit>. В папке команды добавляются три вещи. README, который ты пишешь сам: что здесь лежит, с чего начать, какие скиллы уже есть. Файлы контекста команды.</span></p><p class="lead"><span data-edit>И журнал решений, где записано не только что решили, но и от чего отказались и почему. Иначе через неделю агент или коллега снова предложит отвергнутый вариант.</span></p></div><figure><div class="art"><div class="figtitle"><span data-edit>Папка команды</span></div><div class="codewrap"><span class="fname" data-edit>team-pm/</span><pre class="code" data-edit>README.md        что здесь, с чего начать, какие скиллы есть
+raw/             исходники: только добавляем, не правим
+context/
+  team.md        кто в команде, кто за что отвечает
+  process.md     как ставим задачи и релизим, кто что согласует
+  decisions.md   решения и отказы: почему и со ссылкой на источник
+.claude/skills/  скиллы команды</pre></div></div><figcaption><mark class="hl" data-edit>Проверь себя: открой новый чат, дай агенту только эту папку и задай вопрос, который обычно задают тебе. Где агент гадает или переспрашивает, в папке чего-то не хватает.</mark></figcaption></figure></section>
+<section class="scene" data-num="04" data-group="0" aria-labelledby="h04" tabindex="-1"><div class="copy"><div class="kicker">Скиллы <span>/ 04</span></div><h2 id="h04"><span data-edit>Когда пора</span> <em data-edit>делать скилл</em></h2><p class="lead"><span data-edit>Скилл не нужно придумывать заранее. Сначала несколько раз сделай задачу вместе с агентом в обычном чате: дал запись встречи, попросил итоги, поправил то, что не так. Каждый такой раз и есть прогон. Когда три раза подряд результат тебя устроил, способ работы сложился. Теперь попроси агента записать его в скилл.</span></p><p class="lead"><span data-edit>Перед этим загляни в список скиллов команды: возможно, такой уже есть. Скилл из интернета не ставь как есть. В его тексте может быть спрятана команда для агента. Сначала прочитай его сам или дай прочитать второму агенту.</span></p></div><figure><div class="art"><div class="figtitle"><span data-edit>Три удачных прогона, потом скилл</span></div><div class="flow"><div class="node "><span data-edit>Прогон 1 ✓</span></div><div class="node "><span data-edit>Прогон 2 ✓</span></div><div class="node "><span data-edit>Прогон 3 ✓</span></div><div class="node ai"><span data-edit>Скилл</span></div></div><div class="codewrap"><span class="fname" data-edit>Команда агенту</span><pre class="code" data-edit>На основе этой задачи и моих правок создай скилл meeting-recap.
+Перенеси только порядок действий, проверки и то, что ты без
+подсказки сделал бы иначе. Факты и старые ответы не переноси.
+Сохрани в .claude/skills/meeting-recap/SKILL.md.</pre></div><div class="chips"><span class="chip" data-edit>Знания → context/</span><span class="chip" data-edit>Общие правила → AGENTS.md</span><span class="chip" data-edit>Способ работы → скилл</span></div></div><figcaption><mark class="hl" data-edit>Скилл записывают после трёх удачных прогонов, а не до первого.</mark></figcaption></figure></section>
+<section class="scene" data-num="05" data-group="0" aria-labelledby="h05" tabindex="-1"><div class="copy"><div class="kicker">Скиллы <span>/ 05</span></div><h2 id="h05"><span data-edit>Шапка скилла:</span> <em data-edit>навигация для агента</em></h2><p class="lead"><span data-edit>Агент не читает все скиллы целиком. В начале работы он видит только шапки: название и описание. Полный текст подгружает, когда решил, что скилл нужен.</span></p><p class="lead"><span data-edit>Поэтому шапка короткая и отвечает на два вопроса: что делает скилл и когда его запускать. Если агент не открыл нужный скилл, почти всегда дело в описании.</span></p></div><figure><div class="art"><div class="figtitle"><span data-edit>Шапка SKILL.md</span></div><div class="codewrap"><span class="fname" data-edit>.claude/skills/meeting-recap/SKILL.md</span><pre class="code" data-edit>---
+name: meeting-recap
+description: Разбирает запись встречи и выделяет решения, ответственных,
+  сроки и открытые вопросы. Запускать, когда просят итоги встречи.
+---</pre></div><div class="heads" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small class="headsnote" data-edit>агент открыл только эту</small></div><figcaption><mark class="hl" data-edit>Описание: что делает и когда запускать. Одна-две строки.</mark> <span data-edit>Где лежит: Claude Code .claude/skills/meeting-recap/SKILL.md, Codex .agents/skills/meeting-recap/SKILL.md. Вызов: /meeting-recap или $meeting-recap.</span></figcaption></figure></section>
+<section class="scene" data-num="06" data-group="0" aria-labelledby="h06" tabindex="-1"><div class="copy"><div class="kicker">Скиллы <span>/ 06</span></div><h2 id="h06" class="mid"><span data-edit>Тело скилла:</span> <em data-edit>что делает код, что ИИ, что человек</em></h2><p class="lead"><span data-edit>Под шапкой четыре раздела: вход, шаги, результат, проверка и остановка. У каждого шага видно, кто его делает: скрипт, ИИ или человек.</span></p><p class="lead"><span data-edit>Рядом со SKILL.md лежат папки: scripts/ с кодом, который агент сам и написал, assets/ с шаблоном результата и examples/ с примерами (о них слайд 09).</span></p><p class="lead"><mark class="hl" data-edit>Нет файла: агент останавливается и спрашивает. В записи чего-то не сказано: пишет «открыто» и идёт дальше. Додумывать нельзя ни там, ни там.</mark></p></div><figure><div class="art"><div class="figtitle"><span data-edit>SKILL.md под шапкой</span></div><div class="codewrap"><span class="fname" data-edit>.claude/skills/meeting-recap/SKILL.md</span><pre class="code" data-edit>## Вход
+Запись встречи из raw/meetings/. Файла нет: остановись и спроси.
+Перед работой прочитай examples/. Факты из примеров не переноси.
+
+## Шаги
+1. ИИ: выделяет решения, ответственных, сроки, открытые вопросы.
+   У каждого пункта цитата из записи.
+2. Код: scripts/check.py проверяет, что у решения есть ответственный,
+   срок и цитата и что цитата дословно есть в записи.
+3. Человек: подтверждает решения перед отправкой в канал команды.
+
+## Результат
+Карточка по шаблону assets/card.md, файл в runs/ с датой.
+
+## Проверка и остановка
+Ответственный или срок не названы: пиши «открыто», не додумывай.
+Три попытки не прошли проверку: остановись и напиши, что мешает.</pre></div><div class="chips"><span class="chip" data-edit>SKILL.md</span><span class="chip" data-edit>scripts/</span><span class="chip" data-edit>assets/</span><span class="chip" data-edit>examples/</span></div></div><figcaption><span data-edit>У каждой задачи агента есть финиш. Без него упрямый агент долго крутится и тратит лимит, прежде чем сдаться.</span></figcaption></figure></section>
+<section class="scene" data-num="07" data-group="0" aria-labelledby="h07" tabindex="-1"><div class="copy"><div class="kicker">Скиллы <span>/ 07</span></div><h2 id="h07"><span data-edit>Почему шаги лучше</span> <em data-edit>отдавать коду</em></h2><p class="lead"><span data-edit>Кому что поручать, мы разобрали на </span><a class="resource" href="../week-1/#slide-03" data-edit>слайде 03 первой недели</a><span data-edit>. Теперь почему. Когда ИИ сам решает на каждом шаге, ошибка не остаётся на месте. Неточность на втором шаге уходит в третий, третий строится на ней, и к концу получается узел. Чем длиннее цепочка, тем труднее его распутать и понять, где всё пошло не так.</span></p><p class="lead"><span data-edit>В цифрах. Каждый шаг верен 9 раз из 10. Задача из пяти таких шагов целиком верна только 6 раз из 10.</span></p><p class="lead"><span data-edit>Код делает шаг одинаково каждый раз, быстрее и без расхода токенов. Считать агент умеет плохо, а писать скрипты хорошо, так что код он напишет сам.</span></p></div><figure><div class="art"><div class="figtitle"><span data-edit>Каждый шаг верен 9 раз из 10</span></div><div class="chainrow"><div class="node ai">9/10</div><div class="node ai">9/10</div><div class="node ai">9/10</div><div class="node ai">9/10</div><div class="node ai">9/10</div><div class="eq">=</div><div class="res"><span data-edit>6 из 10</span><small data-edit>на всю задачу</small></div></div><div class="chainrow"><div class="node code">код</div><div class="node code">код</div><div class="node ai">ИИ</div><div class="node code">код</div><div class="node code">код</div><div class="eq">→</div><div class="res"><span data-edit>1 из 5</span><small data-edit>шагов решает ИИ</small></div></div></div><figcaption><mark class="hl" data-edit>Всё, что можно посчитать или проверить правилом, отдай скрипту.</mark> <span data-edit>Со временем повторяющиеся ходы агента тоже уходят в код, у ИИ остаются только развилки.</span></figcaption></figure></section>
+<section class="scene" data-num="08" data-group="0" aria-labelledby="h08" tabindex="-1"><div class="copy"><div class="kicker">Скиллы <span>/ 08</span></div><h2 id="h08" class="mid"><span data-edit>Уточнение к первой неделе:</span> <em data-edit>правило в AGENTS.md не гарантия</em></h2><p class="lead"><span data-edit>На </span><a class="resource" href="../week-1/#slide-20" data-edit>слайде 20 первой недели</a><span data-edit> мы писали: агент ошибся, поправь правило в AGENTS.md, и он так больше не ошибётся. Это верно наполовину. Правка делает ошибку реже, но не убирает её.</span></p><p class="lead"><span data-edit>Правило может потеряться среди устаревших, спорить с соседним или забыться к концу длинного разговора.</span></p></div><figure><div class="art"><div class="figtitle"><span data-edit>Что делать</span></div><ol class="steps"><li class=""><b>01</b><span data-edit>После правки дай агенту ту же задачу, на которой он ошибся.</span></li><li class=""><b>02</b><span data-edit>Ошибка повторилась: не переписывай правило сразу. Сначала найди причину по слайду 13.</span></li><li class=""><b>03</b><span data-edit>Самую опасную ошибку закрой запретом, который не зависит от памяти агента. Проще всего без кода: папка с исходниками только для чтения, доступ к Slack и почте только на чтение.</span></li><li class=""><b>04</b><span data-edit>AGENTS.md держи коротким. Убирай устаревшее и противоречия. Пиши только то, что агент без подсказки сделал бы иначе: не «пиши тесты», он и так пишет, а «эту функцию покрыть тестами на 100%».</span></li></ol></div><figcaption><mark class="hl" data-edit>Правило в тексте агент может пропустить. Папку, закрытую на запись, он не перепишет.</mark> <span data-edit>Нужно ли правило, проверяется так: убери его и прогони проверочные случаи (слайд 09). Результат не стал хуже, значит правило лишнее.</span></figcaption></figure></section>
+<section class="scene dense" data-num="09" data-group="1" aria-labelledby="h09" tabindex="-1"><div class="copy"><div class="kicker">Проверки <span>/ 09</span></div><h2 id="h09" class="mid"><span data-edit>Примеры:</span> <em data-edit>чтобы агент понял и чтобы проверить агента</em></h2><p class="lead"><span data-edit>Примеры нужны для двух разных дел, и их держат в разных местах.</span></p><p class="lead"><span data-edit>Примеры для агента лежат в папке скилла, в examples/. В каждом ситуация, правильное решение и почему решили именно так. Бери реальные случаи как есть, вместе с ошибками и исключениями. Для своего скилла хватит трёх–пяти. Попроси агента записывать спорные случаи, где он сомневался или ты его поправил: так папка растёт сама.</span></p><p class="lead"><span data-edit>Проверочные случаи нужны, чтобы понять, справился ли агент. Это несколько записей, где ты уже знаешь правильный ответ. Придумывать их не нужно: каждый раз, когда ты поправил итог агента, сохрани запись и свой правильный вариант. Держи их вне папки скилла, в checks/. После правки скилла или смены модели открой новый чат и прогони их. Агент в новом чате их не видел, поэтому не может просто повторить ответ.</span></p></div><figure><div class="art"><div class="figtitle"><span data-edit>Два вида примеров</span></div><div class="codewrap"><span class="fname" data-edit>examples/01.md</span><pre class="code" data-edit>Ситуация: на встрече сказали «постараемся к пятнице».
+Правильно: в «открыто», срок не подтверждён.
+Почему: «постараемся» это не обещание.</pre></div><div class="folders"><div><strong data-edit>examples/</strong><span data-edit>в папке скилла · агент читает при каждом запуске</span></div><div><strong data-edit>checks/</strong><span data-edit>вне папки скилла · прогоняешь в новом чате после каждой правки</span></div></div></div><figcaption><mark class="hl" data-edit>Пример без причины учит хуже. Записывай, почему решили именно так.</mark> <span data-edit>Два прогона одного скилла почти всегда звучат по-разному, и это нормально. Сравнивай не слова, а суть: те же решения, ответственные и сроки.</span></figcaption></figure></section>
+<section class="scene" data-num="10" data-group="1" aria-labelledby="h10" tabindex="-1"><div class="copy"><div class="kicker">Проверки <span>/ 10</span></div><h2 id="h10"><span data-edit>Проверка</span> <em data-edit>в три слоя</em></h2><p class="lead"><span data-edit>Код проверяет форму: файл создан, поля заполнены, цитата дословно есть в источнике. Это снимает примерно 80% проверки.</span></p><p class="lead"><span data-edit>Второй агент проверяет смысл по списку критериев. Человек смотрит, полезен ли результат.</span></p></div><figure><div class="art"><div class="figtitle"><span data-edit>Кто что проверяет</span></div><div class="pyr"><div style="--w:46%"><span data-edit>Человек</span><small data-edit>польза</small></div><div style="--w:72%"><span data-edit>Агент</span><small data-edit>смысл по критериям</small></div><div style="--w:100%"><span data-edit>Код</span><small data-edit>форма</small></div></div></div><figcaption><mark class="hl" data-edit>Агент не ставит баллы. Он пишет: выполнено, нарушено или недостаточно данных, и почему.</mark></figcaption></figure></section>
+<section class="scene" data-num="11" data-group="1" aria-labelledby="h11" tabindex="-1"><div class="copy"><div class="kicker">Проверки <span>/ 11</span></div><h2 id="h11"><span data-edit>Как запустить</span> <em data-edit>второго агента на проверку</em></h2><p class="lead"><span data-edit>Проверять должен не тот агент, который делал работу. Запусти субагента или открой новый чат, можно с моделью другого поставщика. Дай ему исходник, результат и список критериев. Не говори, какая версия новая.</span></p><p class="lead"><span data-edit>Правило остановки. Если проверить самому быстрее, чем поставить задачу второму агенту, второй агент не нужен.</span></p><p class="lead"><mark class="hl" data-edit>Давай проверяющему агенту исходник, а не только результат. Иначе он не сможет подтвердить сами факты и цифры.</mark></p></div><figure><div class="art"><div class="figtitle"><span data-edit>Команда проверяющему</span></div><div class="codewrap"><span class="fname" data-edit>Новый чат или субагент</span><pre class="code" data-edit>Ты проверяющий. Ничего не исправляй.
+Исходник: raw/meetings/2026-12-18.txt
+Результат: runs/2026-12-18-meeting.md
+Критерии: checks/meeting-recap/criteria.md
+По каждому критерию: выполнено, нарушено или недостаточно данных.
+Для каждого вывода приведи цитату из исходника.</pre></div></div><figcaption><span data-edit>Claude Code: «запусти субагента с этой задачей». Codex и BB: отдельный тред, можно с другой моделью. Проверь и самого проверяющего: дай ему верный итог, итог с ошибкой и итог без источника. Пропустил ошибку или забраковал верный, правь критерии.</span></figcaption></figure></section>
+<section class="scene" data-num="12" data-group="1" aria-labelledby="h12" tabindex="-1"><div class="copy"><div class="kicker">Проверки <span>/ 12</span></div><h2 id="h12"><span data-edit>Минимум</span> <em data-edit>на старте</em></h2><p class="lead"><span data-edit>Большой настройки не нужно. Для одного скилла достаточно сделать это один раз. Остальное добавляй, только когда ошибка повторилась.</span></p><p class="lead"><mark class="hl" data-edit>Одна ошибка, одна правка. Если старая и новая версии работают одинаково, оставь старую.</mark></p></div><figure><div class="art"><div class="figtitle"><span data-edit>Чек-лист одного скилла</span></div><ol class="steps"><li class=""><b>01</b><span data-edit>README: пять строк о том, что здесь и с чего начать.</span></li><li class=""><b>02</b><span data-edit>SKILL.md: шапка (что делает и когда запускать) и четыре раздела: вход, шаги, результат, проверка и остановка.</span></li><li class=""><b>03</b><span data-edit>Один скрипт проверки формы. Его напишет агент.</span></li><li class=""><b>04</b><span data-edit>Три–пять примеров с причиной решения в examples/.</span></li><li class=""><b>05</b><span data-edit>Три проверочных случая из своих правок в checks/, вне папки скилла. Прогоняешь их в новом чате.</span></li><li class=""><b>06</b><span data-edit>Один запрет на самую опасную ошибку, например исходники только для чтения.</span></li></ol></div></figure></section>
+<section class="scene" data-num="13" data-group="1" aria-labelledby="h13" tabindex="-1"><div class="copy"><div class="kicker">Проверки <span>/ 13</span></div><h2 id="h13"><span data-edit>Агент ошибся:</span> <em data-edit>что править</em></h2><p class="lead"><span data-edit>Не переписывай всё сразу. Пройди по шагам и остановись на первом «нет».</span></p><p class="lead"><span data-edit>Не знаешь, что именно поправить: дай агенту журнал прогона и попроси предложить одну правку. Прогони проверочные случаи до и после. «Менять нечего» тоже нормальный ответ.</span></p></div><figure><div class="art"><div class="figtitle"><span data-edit>Пять вопросов по порядку</span></div><ol class="steps"><li class=""><b>01</b><span data-edit>Агент открыл нужный скилл? Нет: перепиши описание в шапке.</span></li><li class=""><b>02</b><span data-edit>Прочитал нужный файл? Нет: дело не в правиле, проверь путь и версию файла.</span></li><li class=""><b>03</b><span data-edit>В материалах был нужный факт? Нет: добавь источник, скилл не трогай.</span></li><li class=""><b>04</b><span data-edit>Факт был, а вывод неверный: правь шаги скилла.</span></li><li class=""><b>05</b><span data-edit>Проверка забраковала верный ответ: правь критерии, а не скилл.</span></li></ol></div><figcaption><mark class="hl" data-edit>Прежде чем писать новое правило, спроси себя: это на этот раз или всегда? Если на этот раз, хватит нового примера.</mark></figcaption></figure></section>
+<section class="scene" data-num="14" data-group="2" aria-labelledby="h14" tabindex="-1"><div class="copy"><div class="kicker">Внедрение <span>/ 14</span></div><h2 id="h14"><span data-edit>Одна функция,</span> <em data-edit>а не целый процесс</em></h2><p class="lead"><span data-edit>Трансформацию ошибочно начинать с целого процесса. Лучше всего взять одну повторяющуюся функцию, где ошибку легко заметить и исправить, и довести её до автоматизации. Первая доведённая до автопилота функция создаёт большую часть общего контекста, поэтому все последующие итерации с новыми автоматизациями дадутся намного быстрее и дешевле.</span></p><p class="lead"><span data-edit>Как выбрать. Разложи свою работу на шаги и по каждому ответь на три вопроса: хорошо ли он делается сейчас, можно ли отдать его агенту, сколько времени он съедает. Бери то, на что уходит больше всего часов, а не то, что красиво смотрится в демо.</span></p></div><figure><div class="art"><div class="figtitle"><span data-edit>Сколько общего контекста создаёт автоматизация</span></div><div class="bars"><div><span data-edit>Первая</span><i style="--v:80%"></i><b data-edit>≈80%</b></div><div><span data-edit>Вторая</span><i style="--v:10%"></i><b data-edit>+10%</b></div><div><span data-edit>Третья</span><i style="--v:5%"></i><b data-edit>+5%</b></div></div></div><figcaption><mark class="hl" data-edit>На первой автоматизации строятся все последующие.</mark> <span data-edit>Цифры на столбиках это оценка спикера, а не замер.</span></figcaption></figure></section>
+<section class="scene" data-num="15" data-group="2" aria-labelledby="h15" tabindex="-1"><div class="copy"><div class="kicker">Внедрение <span>/ 15</span></div><h2 id="h15"><span data-edit>Неделя 0:</span> <em data-edit>покажи ИИ, как ты работаешь</em></h2><p class="lead"><span data-edit>Знание о процессе есть у того, кто его делает. Проще всего его достать так: ты несколько дней точечно записываешь экран и вслух объясняешь, что делаешь и почему (начиная с точечных простых, но рутинных действий). «Здесь смотрю на эту цифру: рост на 10% это нормально, потому что…, а на 50% уже много, потому что…». ИИ сам вытащит из записей шаги, развилки и исключения и нарисует схему процесса BPMN. Ты проверишь, всё ли верно.</span></p><p class="lead"><mark class="hl" data-edit>То, что нельзя измерить, нельзя улучшить.</mark></p></div><figure><div class="art"><div class="figtitle"><span data-edit>До старта запиши</span></div><ol class="steps"><li class=""><b>01</b><span data-edit>Какая функция.</span></li><li class=""><b>02</b><span data-edit>Кто и что в ней делает.</span></li><li class=""><b>03</b><span data-edit>Сколько времени она занимает сегодня.</span></li><li class=""><b>04</b><span data-edit>Какой результат будет достаточным, чтобы включить агента.</span></li><li class="alt"><b>!</b><span data-edit>И отдельно: какие ошибки недопустимы.</span></li></ol></div><figcaption><span data-edit>Сколько записывать, спикеры советуют по-разному. Гершуни: три рабочих дня целиком. Ханарин: сплошная запись даёт шум. Для первого раза проще точечно, одна функция и несколько её повторов. Записывай свою работу, а чужую только с согласия: цель не слежка.</span></figcaption></figure></section>
+<section class="scene" data-num="16" data-group="2" aria-labelledby="h16" tabindex="-1"><div class="copy"><div class="kicker">Внедрение <span>/ 16</span></div><h2 id="h16"><span data-edit>Недели 1–2:</span> <em data-edit>прогон на прошлых случаях</em></h2><p class="lead"><span data-edit>Собирать первый скилл лучше всего из предыдущих записей и случившихся примеров. Возьми прошлые случаи, где уже известно, чем всё закончилось, прогони на них скилл и сравни, что ожидали и что получили. Расхождения стоит сгруппировать по причинам и чинить самую частую, а не самую сложную.</span></p><p class="lead"><span data-edit>На этом этапе агент работает только на старых случаях и никуда ничего не отправляет. Первая версия готова, когда в прогонах не осталось критических ошибок. Мелкие неточности в формулировках допустимы.</span></p></div><figure><div class="art"><div class="figtitle"><span data-edit>Ожидали, получили, почему</span></div><table class="tbl"><thead><tr><th><span data-edit>Ожидали</span></th><th><span data-edit>Получили</span></th><th><span data-edit>Причина</span></th></tr></thead><tbody><tr><td><span data-edit>Срок: открыто</span></td><td><span data-edit>Срок: пятница</span></td><td><span data-edit>додумал срок</span></td></tr><tr><td><span data-edit>Ответственный: Аня</span></td><td><span data-edit>Ответственный: не назван</span></td><td><span data-edit>не связал имя с задачей</span></td></tr><tr><td><span data-edit>Решение: перенос релиза</span></td><td><span data-edit>Решение: перенос релиза</span></td><td><span data-edit>—</span></td></tr></tbody></table><div class="bars causes"><div><span data-edit>Додумал срок</span><i style="--v:90%"></i><b data-edit>9</b></div><div><span data-edit>Не тот ответственный</span><i style="--v:40%"></i><b data-edit>4</b></div><div><span data-edit>Лишнее в итогах</span><i style="--v:20%"></i><b data-edit>2</b></div></div><small class="headsnote" data-edit>↑ самую частую причину чиним первым</small></div><figcaption><mark class="hl" data-edit>Чини самую частую ошибку, а не самую сложную.</mark> <span data-edit>Гершуни советует 20–50 сырых случаев. Первые 80% собираются за день-два, оставшиеся 20% всё равно занимают недели, и это нормально.</span></figcaption></figure></section>
+<section class="scene" data-num="17" data-group="2" aria-labelledby="h17" tabindex="-1"><div class="copy"><div class="kicker">Внедрение <span>/ 17</span></div><h2 id="h17" class="mid"><span data-edit>Недели 3–4:</span> <em data-edit>агент делает черновик, решаешь ты</em></h2><p class="lead"><span data-edit>Это продолжение ступеней доверия со </span><a class="resource" href="../week-1/#slide-06" data-edit>слайда 06 первой недели</a><span data-edit>. Здесь только одно: как понять, что пора на следующую ступень.</span></p><p class="lead"><span data-edit>Ты работаешь как обычно. Агент параллельно делает ту же работу, но только черновиком: ничего не отправляет коллегам и не ставит им задачи. Где его черновик расходится с твоим результатом, агент записывает в журнал, что предложил он, что сделал ты и почему. Из журнала берутся новые примеры и правки скилла.</span></p><p class="lead"><span data-edit>Пора отдавать работу агенту, когда ты сам ловишь себя на мысли: «зачем я делаю это руками, черновик уже готов». Если переделываешь почти каждый черновик, рано.</span></p></div><figure><div class="art"><div class="figtitle"><span data-edit>Две дорожки</span></div><div class="lanes"><div class="lane"><small data-edit>Ты делаешь как обычно</small><div class="flow"><div class="node"><span data-edit>итоги</span></div><div class="node"><span data-edit>итоги</span></div><div class="node"><span data-edit>итоги</span></div><div class="node"><span data-edit>итоги</span></div></div></div><div class="lane"><small data-edit>Агент готовит черновик</small><div class="flow"><div class="node "><span data-edit>✓</span></div><div class="node diff"><span data-edit>иначе</span></div><div class="node "><span data-edit>✓</span></div><div class="node "><span data-edit>✓</span></div></div></div><div class="w23journal"><span data-edit>иначе → в журнал: что предложил агент, что сделал ты и почему</span></div><div class="w23meter"><span data-edit>черновиков без правок:</span><b data-edit>7 из 10</b></div><div class="w23quote"><span data-edit>«Зачем я делаю это руками?»</span></div></div></div><figcaption><mark class="hl" data-edit>Простая мера готовности: какая доля черновиков ушла без правок.</mark></figcaption></figure></section>
+<section class="scene" data-num="18" data-group="3" aria-labelledby="h18" tabindex="-1"><div class="copy"><div class="kicker">Итог <span>/ 18</span></div><h2 id="h18"><span data-edit>Что считать</span> <em data-edit>пользой</em></h2><p class="lead"><span data-edit>Покажем на примере. Работа над задачей раньше занимала 58 минут, теперь 12. А весь путь задачи от начала до конца сократился с 71 до 37 дней, потому что она меньше ждёт между людьми. Это две разные цифры, считай их отдельно. Число скиллов и запусков пользу не показывает.</span></p><p class="lead"><span data-edit>Освободившееся время само ничего не даёт. Польза появляется, когда команда тратит его на то, до чего раньше не доходили руки: регулярный разбор рисков и задержек, общение с пользователями, новые гипотезы.</span></p><p class="lead"><mark class="hl" data-edit>Сэкономленное время станет дополнительной выручкой для компании, только если найти, куда его перераспределить в новые задачи.</mark></p></div><figure><div class="art"><div class="figtitle"><span data-edit>На примере</span></div><div class="ledger"><div><small data-edit>Работа над задачей</small><del data-edit>58 минут</del><strong data-edit>12 минут</strong></div><div><small data-edit>Путь задачи</small><del data-edit>71 день</del><strong data-edit>37 дней</strong></div></div><small class="headsnote" data-edit>Куда направить время</small><div class="chips"><span class="chip" data-edit>Разбор рисков и задержек</span><span class="chip" data-edit>Общение с пользователями</span><span class="chip" data-edit>Новые гипотезы</span></div></div><figcaption><span data-edit>Смотри и на результат: агент может точно следовать инструкции и при этом терять заявки.</span></figcaption></figure></section>
+<section class="scene" data-num="19" data-group="3" aria-labelledby="h19" tabindex="-1"><div class="copy"><div class="kicker">Итог <span>/ 19</span></div><h2 id="h19"><span data-edit>Что стоит</span> <em data-edit>делать далее</em></h2><p class="lead"><mark class="hl" data-edit>Космолёт строить не нужно. Одна функция, доведённая до конца, даст больше, чем десять начатых.</mark></p></div><figure><div class="art"><div class="figtitle"><span data-edit>Четыре шага</span></div><ol class="steps"><li class=""><b>01</b><span data-edit>Определить единое место хранения исходников своей команды, куда через MCP или напрямую будет складываться контент: записи встреч, переписка, задачи.</span></li><li class=""><b>02</b><span data-edit>Взять одну свою повторяющуюся задачу и сделать из неё скилл с примерами и тремя проверочными случаями.</span></li><li class=""><b>03</b><span data-edit>Закрыть самую опасную ошибку одним запретом, например исходники только для чтения.</span></li><li class=""><b>04</b><span data-edit>Выбрать первую функцию команды и записать: кто и что делает и сколько это стоит сегодня.</span></li></ol></div></figure></section>
+<footer><div><span id="counter"></span><span class="track"><i></i></span></div><div class="actions"><button id="edit" type="button" aria-pressed="false" title="Править текст" hidden>✎<span class="et"> Править текст</span></button><button id="ask" type="button" aria-haspopup="dialog" title="Написать Никите в Telegram">У меня вопрос</button><button id="prev" aria-label="Предыдущий слайд">←</button><button id="next">Дальше →</button></div></footer>
+</main><dialog id="askbox" aria-labelledby="askh"><div>
+<h3 id="askh">Вопрос автору</h3><p id="askctx"></p>
+<textarea id="askq" aria-label="Ваш вопрос" aria-describedby="askhint" placeholder="Что осталось непонятным?" maxlength="1500"></textarea>
+<p id="askhint" role="status">Скопируйте вопрос вместе с названием слайда. Затем откройте Telegram и вставьте текст в чат с Никитой.</p>
+<textarea id="askmanual" aria-label="Текст для ручного копирования" readonly hidden></textarea>
+<div class="row"><button id="askno" type="button">Закрыть</button>
+<button id="askcopy" class="primary" type="button" disabled>Скопировать вопрос</button>
+<a id="askgo" class="primary" href="https://t.me/aquelgato" target="_blank" rel="noopener noreferrer" hidden>Открыть Telegram</a></div>
+</div></dialog><script id="ask-app">(() => {
+  const $ = id => document.getElementById(id);
+  const box = $('askbox'), question = $('askq'), hint = $('askhint');
+  const copy = $('askcopy'), manual = $('askmanual'), go = $('askgo');
+  const instructions = hint.textContent;
+  let revision = 0;
+  function reset() {
+    revision++;
+    hint.textContent = instructions;
+    manual.hidden = go.hidden = true;
+    manual.value = '';
+    copy.hidden = false;
+    copy.disabled = !question.value.trim();
+  }
+  $('ask').onclick = () => {
+    const slides = [...document.querySelectorAll('.scene')];
+    const slide = slides.find(p => !p.hidden && p.offsetParent !== null) || slides[0];
+    const number = String(slides.indexOf(slide) + 1).padStart(2, '0');
+    const title = slide.querySelector('h2')?.textContent.replace(/\s+/g, ' ').trim() || '';
+    $('askctx').textContent = 'Слайд ' + number + ' · «' + title + '»';
+    reset();
+    if (box.showModal) box.showModal();
+    else box.setAttribute('open', '');
+    question.focus();
+  };
+  const close = () => box.close ? box.close() : box.removeAttribute('open');
+  $('askno').onclick = close;
+  box.onclick = e => { if (e.target === box) close(); };
+  box.addEventListener('keydown', e => e.stopPropagation());
+  question.oninput = reset;
+  copy.onclick = async () => {
+    const current = revision;
+    const message = 'Вопрос по AI Native 2026, недели 2–3. ' + $('askctx').textContent + '\n\n' + question.value;
+    copy.disabled = true;
+    try {
+      await navigator.clipboard.writeText(message);
+      if (current !== revision) return;
+      hint.textContent = 'Вопрос скопирован. Откройте Telegram и вставьте текст в чат с Никитой.';
+    } catch {
+      if (current !== revision) return;
+      hint.textContent = 'Браузер не скопировал вопрос. Скопируйте текст из поля ниже вручную, затем вставьте его в Telegram.';
+      manual.value = message;
+      manual.hidden = false;
+      manual.focus();
+      manual.select();
+    }
+    copy.hidden = true;
+    go.hidden = false;
+    if (manual.hidden) go.focus();
+  };
+})();</script><script id="deck-app">(() => {
+  // Снимок страницы до любых изменений: из него собирается версия для публикации.
+  const pristine = '<!doctype html>\n' + document.documentElement.outerHTML;
+  const deck = document.getElementById('deck'), $ = id => document.getElementById(id);
+  document.documentElement.classList.toggle('standalone', window.self === window.top);
+  const pages = [...deck.querySelectorAll('.scene')];
+  const groups = ['Скиллы', 'Проверки', 'Внедрение', 'Итог'];
+  const fields = [...deck.querySelectorAll('[data-edit]')];
+  const ghRepo = document.documentElement.dataset.ghRepo, ghPath = document.documentElement.dataset.ghPath;
+  let page = 0, editing = false;
+
+  function show(n, push) {
+    page = n; pages.forEach((p, i) => p.hidden = i !== n);
+    [...$('chapters').children].forEach((b, i) => b.setAttribute('aria-current', String(i === +pages[n].dataset.group)));
+    $('counter').textContent = pages[n].dataset.num + ' / ' + pages[pages.length - 1].dataset.num;
+    deck.style.setProperty('--progress', ((n + 1) * 100 / pages.length) + '%');
+    $('prev').disabled = n === 0; $('next').textContent = n === pages.length - 1 ? 'В начало ↺' : 'Дальше →';
+    if (push) {
+      history.replaceState(null, '', location.pathname + location.search + '#slide-' + pages[n].dataset.num);
+      pages[n].focus({preventScroll: true});
+      if (window.self === window.top && deck.getBoundingClientRect().top < -50) deck.scrollIntoView({block: 'start'});
+    }
+  }
+  groups.forEach((name, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = name;
+    b.onclick = () => show(pages.findIndex(p => +p.dataset.group === i), true); $('chapters').append(b); });
+  $('next').onclick = () => show((page + 1) % pages.length, true);
+  $('prev').onclick = () => show(Math.max(0, page - 1), true);
+  document.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || e.target.closest?.('[contenteditable],textarea,input,dialog')) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); show(Math.max(0, Math.min(pages.length - 1, page + (e.key === 'ArrowRight' ? 1 : -1))), true); }
+  });
+  function fromHash() { const m = location.hash.match(/^#slide-(\d+)$/); const k = m ? pages.findIndex(p => +p.dataset.num === +m[1]) : -1; return k; }
+  window.addEventListener('hashchange', () => { const k = fromHash(); if (k >= 0 && k !== page) show(k, false); });
+  const start = fromHash(); show(start >= 0 ? start : 0, false);
+
+  // ---------- правка прямо на сайте: открыть страницу с ?edit ----------
+  if (!/(^|[?&])edit\b/.test(location.search)) return;
+  $('edit').hidden = false;
+  let hash = 2166136261; for (const ch of fields.map(f => f.textContent).join('\u001f')) hash = Math.imul(hash ^ ch.charCodeAt(0), 16777619);
+  const key = 'w23-draft-' + (hash >>> 0), tokenKey = 'ain-gh-token';
+  const draft = new Map();
+  try { for (const [i, v] of JSON.parse(localStorage.getItem(key) || '[]')) if (fields[i] && typeof v === 'string') { fields[i].textContent = v; draft.set(i, v); } } catch {}
+  const status = t => $('saved').textContent = t;
+  const remember = () => { try { localStorage.setItem(key, JSON.stringify([...draft])); } catch {} };
+  // В блоках кода Enter даёт <br>, поэтому читаем innerText. В остальных полях textContent: innerText вернул бы ЗАГЛАВНЫЕ из CSS.
+  const value = el => el.tagName === 'PRE' ? el.innerText : el.textContent;
+  deck.addEventListener('keydown', e => { if (editing && e.key === 'Enter' && e.target.closest('[data-edit]') && e.target.closest('[data-edit]').tagName !== 'PRE') e.preventDefault(); });
+  deck.addEventListener('input', e => { const el = e.target.closest('[data-edit]'); if (!editing || !el) return; draft.set(fields.indexOf(el), value(el)); remember(); status('Правок: ' + draft.size + '. Черновик в этом браузере, на сайте пока прежний текст.'); });
+  deck.addEventListener('click', e => { if (editing && e.target.closest('a')) e.preventDefault(); });
+  deck.addEventListener('paste', e => { if (!editing || !e.target.closest('[data-edit]')) return; e.preventDefault(); document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text/plain')); });
+  function setEditing(on) {
+    editing = on; deck.classList.toggle('editing', on); $('tools').hidden = !on;
+    $('edit').setAttribute('aria-pressed', String(on)); $('edit').querySelector('.et').textContent = on ? ' Готово' : ' Править текст';
+    fields.forEach(el => { if (on) { el.setAttribute('contenteditable', 'plaintext-only'); if (el.contentEditable !== 'plaintext-only') el.setAttribute('contenteditable', 'true'); el.spellcheck = true; } else el.removeAttribute('contenteditable'); });
+    if (on) status(draft.size ? 'Правок в черновике: ' + draft.size + '.' : 'Кликни в любой текст на слайде и правь.');
+  }
+  $('edit').onclick = () => setEditing(!editing);
+  function publishedHTML() {
+    const doc = new DOMParser().parseFromString(pristine, 'text/html');
+    const out = [...doc.querySelectorAll('#deck [data-edit]')];
+    out.forEach((el, i) => { if (draft.has(i)) el.textContent = draft.get(i); });
+    return '<!doctype html>\n' + doc.documentElement.outerHTML;
+  }
+  function b64(text) { const bytes = new TextEncoder().encode(text); let bin = ''; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(bin); }
+  $('publish').onclick = async () => {
+    if (!draft.size) { status('Правок нет, публиковать нечего.'); return; }
+    let token = localStorage.getItem(tokenKey);
+    if (!token) { token = (prompt('Вставь токен GitHub с доступом к репозиторию сайта (Contents: Read and write). Он сохранится только в этом браузере.') || '').trim(); if (!token) return; localStorage.setItem(tokenKey, token); }
+    const api = 'https://api.github.com/repos/' + ghRepo + '/contents/' + ghPath, head = {Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json'};
+    $('publish').disabled = true; status('Публикую…');
+    try {
+      const cur = await fetch(api + '?ref=main', {headers: head, cache: 'no-store'});
+      if (cur.status === 401 || cur.status === 403) { localStorage.removeItem(tokenKey); throw new Error('токен не подошёл, нажми «Сохранить на сайт» ещё раз и вставь новый'); }
+      if (!cur.ok) throw new Error('GitHub ответил ' + cur.status);
+      const {sha} = await cur.json();
+      const put = await fetch(api, {method: 'PUT', headers: {...head, 'Content-Type': 'application/json'}, body: JSON.stringify({message: 'Недели 2–3: правка текста на сайте (' + draft.size + ')', content: b64(publishedHTML()), sha, branch: 'main'})});
+      if (!put.ok) throw new Error('GitHub ответил ' + put.status + (put.status === 409 ? ': страницу только что поменяли, обнови её и повтори' : ''));
+      localStorage.removeItem(key); draft.clear();
+      status('Опубликовано. Сайт обновится через 1–2 минуты.');
+    } catch (err) { status('Не опубликовано: ' + err.message + '. Правки остались в черновике.'); }
+    finally { $('publish').disabled = false; }
+  };
+  $('download').onclick = () => { const url = URL.createObjectURL(new Blob([publishedHTML()], {type: 'text/html;charset=utf-8'})); const a = document.createElement('a'); a.href = url; a.download = 'weeks-2-3.html'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000); };
+  $('discard').onclick = () => { if (!draft.size || !confirm('Отменить все неопубликованные правки?')) return; localStorage.removeItem(key); location.reload(); };
+  $('forget').onclick = () => { localStorage.removeItem(tokenKey); status('Токен удалён из этого браузера.'); };
+  setEditing(true);
+})();
+</script></body></html>
