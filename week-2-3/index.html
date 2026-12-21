@@ -532,7 +532,7 @@ description: Разбирает запись встречи и выделяет 
       for (let k = 0; k <= 72; k++) { const a = k * Math.PI / 36, f = r * (1 + .07 * Math.sin(3 * a + u * 7)), px = x + f * (.53 * Math.cos(a) - .34 * Math.sin(a)), py = Y + f * Math.sin(a); if (k) path.lineTo(px, py); else path.moveTo(px, py); }
       lens.push({path, u});
     }
-    const N = 7, T0 = Math.PI / 2, T1 = T0 + 2 * Math.PI * N, A = 318 / (T1 - T0), B = 50, X0 = 178 + B - A * T0, M = 1100;
+    const N = 7, T0 = Math.PI / 2, T1 = T0 + 2 * Math.PI * N, A = 262 / (T1 - T0), B = 46, X0 = 178 + B - A * T0, M = 1100;
     const at = t => { const b = B * Math.max(0, 1 - (t - T0) / (T1 - T0)) ** .85; return [X0 + A * t - b * Math.sin(t), Y + b * Math.cos(t), b]; };
     let prev = null;
     for (let k = 0; k <= M; k++) { const [x, y] = at(T0 + (T1 - T0) * k / M); if (prev) total += Math.hypot(x - prev[0], y - prev[1]); prev = [x, y]; pts.push([x, y, total]); }
@@ -548,7 +548,7 @@ description: Разбирает запись встречи и выделяет 
     cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, w, h);
     const sc = Math.min(w / W, h / H); cx.setTransform(sc, 0, 0, sc, (w - W * sc) / 2, (h - H * sc) / 2);
     cx.lineCap = 'round'; cx.lineJoin = 'round';
-    const red = '#a94937', lensT = .18, runT = .86;
+    const red = '#a94937', lensT = .17, runT = .8;
     const sweep = ph < lensT ? ph / lensT : 2;
     lens.forEach(({path, u}) => { const lit = Math.abs(u - sweep) < .07; cx.strokeStyle = lit ? red : 'rgba(51,84,72,' + (.28 + .34 * u) + ')'; cx.lineWidth = lit ? 1.8 : .9; cx.stroke(path); });
     const head = ph < lensT ? 0 : ph < runT ? (ph - lensT) / (runT - lensT) * total : total;
@@ -558,21 +558,21 @@ description: Разбирает запись встречи и выделяет 
     if (head > 0) line(0, head, 'rgba(51,84,72,.85)', 1.25);
     if (head > 0 && head < total) { line(Math.max(0, head - 46), head, red, 2.2); const p = pts.find(q => q[2] >= head) || pts[pts.length - 1]; cx.beginPath(); cx.arc(p[0], p[1], 3.2, 0, 7); cx.fillStyle = red; cx.fill(); }
     if (head >= loopEnd) line(loopEnd, head, red, 2);
-    let gateLit = false;
-    gates.forEach(g => { const done = head >= g.s; if (done && head - g.s < 70 && head < total) gateLit = true;
+    gates.forEach(g => { const done = head >= g.s;
       cx.beginPath(); cx.arc(g.x, g.y, 4.6, 0, 7); cx.fillStyle = done ? red : '#f2f5f7'; cx.fill(); cx.strokeStyle = done ? red : 'rgba(51,84,72,.55)'; cx.lineWidth = 1; cx.stroke();
       if (done) { cx.beginPath(); cx.moveTo(g.x - 2.2, g.y + .1); cx.lineTo(g.x - .5, g.y + 1.8); cx.lineTo(g.x + 2.4, g.y - 1.6); cx.strokeStyle = '#fff'; cx.lineWidth = 1.2; cx.stroke(); } });
     const end = head >= total;
     cx.beginPath(); cx.arc(542, Y, end ? 4 : 3, 0, 7); cx.fillStyle = end ? red : 'rgba(51,84,72,.6)'; cx.fill();
     if (end && ph < 1) { const k = (ph - runT) / (1 - runT); cx.beginPath(); cx.arc(542, Y, 4 + 16 * k, 0, 7); cx.strokeStyle = 'rgba(169,73,55,' + (.5 * (1 - k)) + ')'; cx.lineWidth = 1.2; cx.stroke(); }
-    const act = ph < lensT ? 0 : head >= loopEnd ? 3 : 1;
-    cchips.forEach((c, i) => c.classList.toggle('lit', i === act || (i === 2 && gateLit)));
+    // Подсветка копится: контекст → + скилл → + проверка с первой галочки → + автоматизация на прямой. В конце горят все.
+    const run = ph >= lensT, on = [true, run, run && gates.length && head >= gates[0].s, run && head >= loopEnd];
+    cchips.forEach((c, i) => c.classList.toggle('lit', !!on[i]));
   }
   function motion() {
     cancelAnimationFrame(frame); const active = onScreen && !document.hidden;
     deck.style.setProperty('--play', active ? 'running' : 'paused');
     if (!cx || page !== 0 || !active) return;
-    if (reduce.matches) { paint(.999); cchips.forEach(c => c.classList.remove('lit')); return; }
+    if (reduce.matches) { paint(.999); return; }
     const start = performance.now() - phase * 15000; let last = 0;
     function tick(now) { if (now - last >= 33) { phase = ((now - start) % 15000) / 15000; paint(phase); last = now; } frame = requestAnimationFrame(tick); }
     frame = requestAnimationFrame(tick);
